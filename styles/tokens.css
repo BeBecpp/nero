@@ -19,9 +19,9 @@
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
   --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 144px;
 
-  --font-display: var(--f-display), 'Arial Narrow', system-ui, sans-serif;
-  --font-body: var(--f-body), system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: var(--f-mono), ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-display: var(--f-display), var(--f-mn), 'Arial Narrow', system-ui, sans-serif;
+  --font-body: var(--f-body), var(--f-mn), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: var(--f-mono), var(--f-mn), ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --font-mn: var(--f-mn), serif;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
