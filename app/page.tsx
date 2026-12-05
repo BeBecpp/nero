@@ -268,7 +268,7 @@ export default function Home() {
                 const thumb = m?.kind === 'pdf' ? m.thumb : m?.kind === 'image' ? m.src : undefined;
                 return (
                   <li key={r.id} className={`hproof__item reveal hproof__item--${i}`}>
-                    <Link href={`/proof#${r.id}`} className="hproof__paper">
+                    <Link href={`/proof#${r.id}`} className="hproof__paper" aria-label={`Open in the vault: ${r.title}`}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       {thumb && <img src={thumb} alt="" loading="lazy" decoding="async" width={600} height={m?.kind === 'pdf' ? 776 : 345} />}
                     </Link>

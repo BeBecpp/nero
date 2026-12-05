@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Fragment } from 'react';
 import '@/styles/rooms.css';
 import { Bug } from '@/components/Bug';
 import { HandNote } from '@/components/HandNote';
@@ -35,7 +36,7 @@ export default function SecurityPage() {
           <p className="sec-arena__line">{arena.line}</p>
           <p className="body">{arena.summary}</p>
           <dl className="facts sec-facts">
-            {arena.facts.map(([k, v]) => (<span key={k} style={{ display: 'contents' }}><dt>{k}</dt><dd>{v}</dd></span>))}
+            {arena.facts.map(([k, v]) => (<Fragment key={k}><dt>{k}</dt><dd>{v}</dd></Fragment>))}
           </dl>
           <a className="link" href={arena.source} rel="noopener">Source ↗</a>
         </div>

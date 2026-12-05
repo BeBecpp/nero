@@ -79,12 +79,17 @@ export function Vault({ records, labels, pending, projectNames }: { records: Pro
     dlg.current?.close();
   }, []);
 
-  // deep link: /proof#id
+  // deep link: /proof#id (on load and when the hash changes, e.g. from the home page or the terminal)
   useEffect(() => {
-    const id = decodeURIComponent(location.hash.slice(1));
-    if (!id) return;
-    const i = list.findIndex((r) => r.id === id);
-    if (i >= 0) show(i, document.getElementById(`v-${id}`));
+    const fromHash = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (!id || dlg.current?.open) return;
+      const i = list.findIndex((r) => r.id === id);
+      if (i >= 0) show(i, document.getElementById(`v-${id}`));
+    };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    return () => window.removeEventListener('hashchange', fromHash);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

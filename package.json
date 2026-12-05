@@ -8,7 +8,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "verify": "npm run proof:check && npm run typecheck && npm run build",
-    "proof:check": "node scripts/check-proof.mjs"
+    "proof:check": "node scripts/check-proof.mjs",
+    "test:qa": "node tests/qa.mjs"
   },
   "dependencies": {
     "hersheytext": "^2.0.0",

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Fragment } from 'react';
 import { notFound } from 'next/navigation';
 import '@/styles/work.css';
 import { Bug } from '@/components/Bug';
@@ -69,10 +70,10 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
               </>
             )}
             {p.credits?.map((c) => (
-              <span key={c} style={{ display: 'contents' }}>
+              <Fragment key={c}>
                 <dt>Credit</dt>
                 <dd>{c}</dd>
-              </span>
+              </Fragment>
             ))}
             {p.event && (
               <>
