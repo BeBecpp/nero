@@ -475,6 +475,19 @@ export const projects: Project[] = [
     stack: ['Python', 'NumPy', 'SciPy (sparse expm_multiply)', 'matplotlib'],
     role: { text: 'Author', status: 'verified' },
     links: [{ label: 'Source', href: gh('magnetic-coherent-states-python'), kind: 'source' }],
+    hero: {
+      src: '/projects/mcs-density-strip.webp',
+      width: 2400,
+      height: 411,
+      alt: 'Five density frames |ψ(x, y, t)|² from t = 0 to t = 8.75 at ħ = 0.16: a compact Gaussian packet at x ≈ −1.8 drifts right and spreads into curved, ring-like structures.',
+      caption: 'Density from t = 0 to 8.75 (ħ = 0.16, 72 × 72 grid)',
+      credit: 'Generated for this site with python run_demo.py at @f7a5470, default config',
+      kind: 'figure',
+    },
+    gallery: [
+      { src: '/projects/mcs-density-t438.webp', width: 1000, height: 858, alt: 'Density at t = 4.38: the packet has split into a bright lobe and fainter arcs.', caption: 'Frame t = 4.38', kind: 'figure', credit: 'run_demo.py @f7a5470' },
+      { src: '/projects/mcs-center-trajectory.webp', width: 1000, height: 1000, alt: 'Centre-of-mass trajectory of the packet over the run.', caption: 'Centre-of-mass trajectory (finite-grid diagnostic)', kind: 'figure', credit: 'run_demo.py @f7a5470' },
+    ],
     problem: [
       'Theory predicts that a coherent state in a strong magnetic field splits into components moving at quantised speeds. Reproducing that theorem is beyond a small project — but its objects can be built, evolved and looked at.',
     ],
@@ -492,10 +505,11 @@ export const projects: Project[] = [
     contribution: [{ text: 'Author (pyproject.toml, CITATION.cff).', status: 'verified' }],
     evidence: [
       { label: 'Committed run', value: '72 × 72 grid, ħ = 0.16, t 0 → 8.75; centre x −1.80 → −0.37; participation ratio 1.22 → 3.19', source: 'outputs/research_summary.md' },
+      { label: 'Reproduced', value: 'Re-ran the default config for this site on 2026-12-05; the diagnostics matched the committed summary to six decimals.', source: 'python run_demo.py @f7a5470' },
       { label: 'Tests', value: '4 (normalisation, curl of A, Hermiticity, mass preservation)' },
     ],
     limitations: ['Not an official implementation of the papers; it does not prove their theorems numerically.', 'Exploratory evidence, not a mathematical proof.'],
-    ownerReview: ['Licence', 'Third-party PDFs in references/', 'Density plots (not committed; can be regenerated with run_demo.py)'],
+    ownerReview: ['Licence', 'Third-party PDFs in references/', 'Plots on this page were generated from the repository; confirm you are happy to publish them'],
     commit: 'f7a5470',
     updated: '2026-07-07',
   },

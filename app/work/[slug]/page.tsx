@@ -111,7 +111,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
       </header>
 
       {hero ? (
-        <figure className={`cs__hero wrap reveal ${hero.phone ? 'cs__hero--phone' : ''}`}>
+        <figure className={`cs__hero wrap reveal ${hero.phone ? 'cs__hero--phone' : ''} ${hero.kind === 'figure' ? 'cs__hero--figure' : ''}`}>
           <div className="frame">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={hero.src} alt={hero.alt} width={hero.width} height={hero.height} decoding="async" fetchPriority="high" />
