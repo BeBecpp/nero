@@ -1,0 +1,18 @@
+{
+  "id": "nasa-space-apps-2026",
+  "title": "NASA Space Apps Challenge 2026 — Ulaanbaatar",
+  "type": "participation",
+  "category": "hackathon",
+  "issuer": "NASA Space Apps Challenge (local event, Ulaanbaatar)",
+  "date": "2026",
+  "scope": "team",
+  "team": "PARALLAX X",
+  "description": "Team submission for the challenge “Identify Earth Locations that Analog the Permanent Moon Base Locations and Mars”. Participation only — no judging outcome is stated.",
+  "evidence": "owner-reported",
+  "source": { "label": "PARALLAX X README (team repository)", "url": "https://github.com/BeBecpp/PARALLAX-X" },
+  "projects": ["parallax-x"],
+  "publish": true,
+  "order": 0,
+  "rightsReviewed": true,
+  "note": "Certificate not yet supplied."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "adventurex-2026",
+  "title": "AdventureX 2026 — Hangzhou",
+  "type": "participation",
+  "category": "hackathon",
+  "issuer": "AdventureX",
+  "date": "2026-07",
+  "scope": "team",
+  "team": "Dolly",
+  "description": "Built Dolly, a local-first multi-camera production system, with a team. Participation record only.",
+  "evidence": "owner-reported",
+  "projects": ["dolly"],
+  "publish": true,
+  "order": 0,
+  "rightsReviewed": true,
+  "note": "Placement is not shown until an official result is supplied."
+}
