@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FIG. 001 — THE SIGNAL · playable test</title>
+  <link rel="preload" href="assets/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/signal.css" />
+  <style>
+    body { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; }
+    header, footer { padding: 20px var(--margin); display: flex; justify-content: space-between; gap: 16px; color: var(--secondary); }
+    header { border-bottom: 1px solid var(--divider); }
+    footer { border-top: 1px solid var(--divider); color: var(--muted); }
+    main { padding: 24px var(--margin); display: grid; }
+    .signal { height: calc(100vh - 150px); min-height: 420px; gap: 14px; }
+    .signal__stage { background: var(--deep); }
+    a.back { text-decoration: none; }
+    a.back:hover { color: var(--text); }
+    kbd { font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--divider); border-radius: 4px; padding: 1px 5px; color: var(--secondary); }
+  </style>
+</head>
+<body>
+  <header class="mono"><a class="back" href="index.html">← Milestone board</a><span>Playable 3D test / real-time</span></header>
+  <main>
+    <figure class="signal" data-signal data-framing="square" aria-labelledby="sig-cap">
+      <figcaption class="signal__meta mono" id="sig-cap"><span>FIG. 001 — THE SIGNAL</span><span>procedural · three.js · <span data-tri></span></span></figcaption>
+      <div class="signal__stage" data-signal-stage tabindex="0" role="group" aria-roledescription="interactive 3D object"
+           aria-label="THE SIGNAL: an open, twisted ribbon of three interlocking arcs with a small vermilion inlay. Drag or use arrow keys to rotate, space to pause, R to reset.">
+        <img class="signal__poster" src="assets/img/signal-poster.webp" alt="" width="1600" height="1600" decoding="async" />
+      </div>
+      <div class="signal__controls">
+        <div class="seg" role="group" aria-label="Render mode">
+          <button type="button" data-mode="solid" aria-pressed="true">Solid</button>
+          <button type="button" data-mode="wire" aria-pressed="false">Wire</button>
+          <button type="button" data-mode="ascii" aria-pressed="false">ASCII</button>
+        </div>
+        <button type="button" class="ctl" data-play aria-pressed="false"><span data-label>Pause</span></button>
+        <button type="button" class="ctl" data-reset>Reset</button>
+        <span class="signal__fallback-note mono">Static poster — WebGL unavailable</span>
+        <span class="signal__hint mono">Drag · <kbd>←</kbd><kbd>→</kbd> rotate · <kbd>Space</kbd> pause · <kbd>R</kbd> reset</span>
+        <span class="sr-only" aria-live="polite" data-live></span>
+      </div>
+    </figure>
+  </main>
+  <footer class="mono"><span>Same geometry, three renderers. ASCII is sampled from the solid frame — not a baked loop.</span><span>?mode= · ?rm=1 · ?q=low</span></footer>
+  <script type="module" src="assets/js/signal.js"></script>
+  <script type="module">
+    const tick = () => { if (window.__signal) document.querySelector('[data-tri]').textContent = window.__signal.triangles.toLocaleString('en') + ' triangles'; else setTimeout(tick, 200); };
+    tick();
+  </script>
+</body>
+</html>
