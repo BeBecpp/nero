@@ -23,7 +23,7 @@ export interface SignalOptions {
 }
 
 const COLORS = {
-  deep: 0x08080a,
+  deep: 0x0b0b0d, // = page canvas, so the sculpture floats with no visible box
   bone: 0xece7de,
   charcoal: 0x19191c,
   alu: 0xc4c6cb,
@@ -297,6 +297,15 @@ export class SignalScene {
     this.update(0);
     this.draw(true);
   }
+  /** Deterministic frame mid-transition between two modes (for films/storyboards). */
+  renderBlend(t: number, from: SignalMode, to: SignalMode, k: number) {
+    this.time = t;
+    this.modeFrom = from;
+    this.mode = to;
+    this.modeT = Math.min(1, Math.max(0, k));
+    this.update(0);
+    this.draw(true);
+  }
   asciiText() {
     return this.ascii.lastText;
   }
@@ -411,15 +420,16 @@ export class SignalScene {
     // ascii crossfade (CSS opacity on the two canvases)
     const asciiFor = (m: SignalMode) => (m === 'ascii' ? 1 : 0);
     const a = THREE.MathUtils.lerp(asciiFor(this.modeFrom), asciiFor(this.mode), k);
-    this.ascii.canvas.style.opacity = String(a);
-    this.canvas.style.opacity = String(1 - a);
+    const intro = smooth(0.12, 0.5, this.time);
+    this.ascii.canvas.style.opacity = String(a * intro);
+    this.canvas.style.opacity = String((1 - a) * intro);
     this.host.style.setProperty('--signal-fade', String(1 - this.scroll * 0.55));
   }
 
   private draw(force: boolean, now = performance.now()) {
     if (this.lost) return;
-    const asciiOn = parseFloat(this.ascii.canvas.style.opacity || '0') > 0.001;
-    const glOn = parseFloat(this.canvas.style.opacity || '1') > 0.001;
+    const asciiOn = this.mode === 'ascii' || (this.modeFrom === 'ascii' && this.modeT < 1);
+    const glOn = this.mode !== 'ascii' || this.modeT < 1;
     if (asciiOn && (force || now - this.lastAsciiAt > 33)) {
       // ascii samples the solid render of the same geometry
       const prevSolid = this.sweep.uSolid.value;

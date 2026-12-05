@@ -118,3 +118,10 @@ button { font: inherit; color: inherit; }
     scroll-behavior: auto !important;
   }
 }
+
+@font-face {
+  font-family: 'Noto Sans Mongolian';
+  src: url('../fonts/noto-sans-mongolian-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}

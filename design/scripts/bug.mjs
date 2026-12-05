@@ -148,5 +148,5 @@ for (const pose of Object.keys(poses)) {
   writeFileSync(join(out, `bug-${pose}.svg`), svg(pose));
 }
 writeFileSync(join(out, 'bug-sticker.svg'), svg('idle', { sticker: true }));
-writeFileSync(join(out, 'bug-sticker-found.svg'), svg('found', { sticker: true }));
+for (const pose of ['typing', 'found', 'asleep']) writeFileSync(join(out, `bug-sticker-${pose}.svg`), svg(pose, { sticker: true }));
 console.log('BUG variants written to', out);

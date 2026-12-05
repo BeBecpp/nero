@@ -40,7 +40,7 @@ export function mountSignal(figure: HTMLElement) {
   const reducedMotion = params.get('rm') === '1' || mql.matches;
   const stillT = params.has('t') ? parseFloat(params.get('t')!) : null;
 
-  if (!webglOK()) {
+  if (params.get('nogl') === '1' || !webglOK()) {
     figure.dataset.state = 'fallback';
     return;
   }
@@ -65,7 +65,10 @@ export function mountSignal(figure: HTMLElement) {
         quality: low ? 'low' : 'high',
         dprCap: low ? 1.5 : 2,
         reducedMotion,
-        startTime: stillT ?? undefined,
+        // Arrival only plays if the canvas is ready almost immediately; if the
+        // poster has already been on screen, start on the composed pose so the
+        // canvas replaces it without a visible jump.
+        startTime: stillT ?? (performance.now() < 900 ? 0 : 1.6),
         framing: figure.dataset.framing === 'square' ? 'square' : 'hero',
         onState: ({ mode, playing }) => {
           buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
@@ -94,6 +97,7 @@ export function mountSignal(figure: HTMLElement) {
       // wait for fonts so the ascii atlas uses Plex Mono
       document.fonts.ready.then(() => {
         scene!.ascii.resize(stage.clientWidth, stage.clientHeight, window.devicePixelRatio || 1);
+        if (params.has('p')) scene!.setScrollProgress(parseFloat(params.get('p')!));
         scene!.renderAt(stillT);
         requestAnimationFrame(() => {
           figure.dataset.state = 'live';

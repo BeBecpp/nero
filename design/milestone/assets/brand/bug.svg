@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="BUG, a small hand-drawn dog with one floppy ear and an orange bandana">
+ <g fill="#ede9e2" stroke="#111113" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M60 166 C31 165 18 142 31 132 Q43 151 61 148"/>
+ <path d="M91 128 C67 138 63 161 66 186 Q58 204 81 205 L155 205 Q175 205 169 186 L158 145Z"/>
+ <path d="M84 170 Q81 189 84 202 M139 171 Q144 191 140 202" fill="none"/>
+ <path d="M61 82 Q61 48 97 39 Q113 30 138 38 Q166 37 177 72 L185 104 Q190 137 158 152 Q122 169 83 149 Q53 133 55 104Z"/>
+ <path d="M91 45 Q68 25 38 56 Q18 80 36 112 Q47 124 59 107 Q81 85 91 45Z"/>
+ <path d="M145 40 Q150 12 177 22 Q194 40 177 74Z"/>
+ <path d="M78 147 Q109 158 156 147 L138 181Z" fill="#ff6949"/>
+ <path d="M87 148 Q65 132 60 149 Q63 160 86 158 M87 155 Q65 167 73 176 Q89 175 96 161" fill="#ff6949"/>
+ </g>
+ <g stroke="#111113" stroke-width="5" stroke-linecap="round" fill="none"><path d="M85 92 l13 4 M143 94 l13 -5"/><path d="M116 119 Q122 129 130 121 Q138 127 145 119"/><path d="M129 113 L130 122"/></g>
+ <g fill="#111113"><ellipse cx="95" cy="103" rx="4.8" ry="7.8"/><ellipse cx="148" cy="102" rx="4.8" ry="7.8"/><path d="M120 108 Q130 102 140 108 Q140 118 130 119 Q121 117 120 108Z"/></g>
+ <path d="M195 47 l7 -13 M205 60 l14 -5 M200 74 l11 5" stroke="#ff6949" stroke-width="5" stroke-linecap="round"/>
+ <path d="M51 213 Q117 218 181 211" stroke="#ede9e2" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+</svg>
