@@ -388,8 +388,7 @@ export class SignalScene {
     if (Math.abs(tx - this.tilt.x) > 1e-4) settling = true;
 
     const sc = this.scroll;
-    const B = (window as any).__signalDebug || {};
-    this.root.rotation.set((B.rx ?? -0.5) + this.tilt.x + u.pitch + sc * 0.35, (B.ry ?? 0.18) + this.tilt.y + u.yaw, B.rz ?? 0.08);
+    this.root.rotation.set(-0.5 + this.tilt.x + u.pitch + sc * 0.35, 0.18 + this.tilt.y + u.yaw, 0.08);
 
     // mode transition 300 ms
     if (this.modeT < 1) {

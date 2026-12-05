@@ -136,7 +136,7 @@ function svg(pose, { sticker = false } = {}) {
         .replace(/stroke-width="[^"]*"/g, 'stroke-width="22"')
         .replace(/opacity="[^"]*"/g, '')}</g>`
     : '';
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="${p.label}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${sticker ? "-18 -18 276 276" : "0 0 240 240"}" role="img" aria-label="${p.label}">
   <defs>${filter(id)}</defs>
   ${cut}
   ${art}

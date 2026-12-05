@@ -57,7 +57,6 @@ if (what === 'ascii' || what === 'all') {
 
 if (what === 'story' || what === 'all') {
   const frames = [
-    ['01-first-paint', 't=0'],
     ['02-arrival', 't=0.42'],
     ['03-materialize', 't=0.62'],
     ['04-settle', 't=0.85'],
@@ -85,13 +84,16 @@ if (what === 'film' || what === 'all') {
   const p = await open('capture.html?t=0', 960, 540);
   const fps = 30;
   const total = 10 * fps;
+  // 0–1.2 arrival from darkness · solid · 5.0 → ASCII · 7.0 → wire · 8.6 → solid · 9.2–10 fade back to
+  // darkness so the last frame matches the first and the clip loops. Mode blends: 0.3 s (live spec 220–350 ms).
+  const B = 0.3;
   const seg = (s) => {
     if (s < 5) return ['solid', 'solid', 1];
-    if (s < 5.4) return ['solid', 'ascii', (s - 5) / 0.4];
+    if (s < 5 + B) return ['solid', 'ascii', (s - 5) / B];
     if (s < 7) return ['ascii', 'ascii', 1];
-    if (s < 7.4) return ['ascii', 'wire', (s - 7) / 0.4];
+    if (s < 7 + B) return ['ascii', 'wire', (s - 7) / B];
     if (s < 8.6) return ['wire', 'wire', 1];
-    if (s < 9) return ['wire', 'solid', (s - 8.6) / 0.4];
+    if (s < 8.6 + B) return ['wire', 'solid', (s - 8.6) / B];
     return ['solid', 'solid', 1];
   };
   for (let i = 0; i < total; i++) {
@@ -102,7 +104,7 @@ if (what === 'film' || what === 'all') {
   }
   await p.close();
   const mp4 = join(A, 'media/signal-film.mp4');
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(fps), '-i', join(dir, 'f%04d.png'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '24', '-preset', 'slow', '-movflags', '+faststart', '-an', mp4]);
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(fps), '-i', join(dir, 'f%04d.png'), '-vf', 'fade=t=out:st=9.2:d=0.8:c=0x0B0B0D', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '24', '-preset', 'slow', '-movflags', '+faststart', '-an', mp4]);
   execFileSync('convert', [join(dir, 'f0060.png'), '-quality', '80', join(A, 'media/signal-film-poster.webp')]);
   console.log('film ✓');
 }
@@ -121,8 +123,8 @@ if (what === 'pages' || what === 'all') {
     const p = await open(path, w, h, dsf);
     if (full) {
       await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 50)); } window.scrollTo(0, 0); });
-      await p.waitForTimeout(800);
     }
+    await p.waitForTimeout(2200); // hand notes finish drawing at ~1.8 s
     await p.screenshot({ path: join(R, `${name}.png`), fullPage: full });
     await p.close();
   }

@@ -47,8 +47,7 @@ interface Frame {
 }
 
 const HALF_TWISTS = 3; // odd → one continuous face
-const dbg = (typeof window !== 'undefined' && (window as any).__signalDebug) || {};
-const TWIST_PHASE: number = dbg.phase ?? 0.8;
+const TWIST_PHASE = 0.8;
 
 function frameAt(s: number): Frame {
   const e = 1e-4;
@@ -105,7 +104,7 @@ function buildProfile(halfW: number, halfT: number, faceSteps: number, edgeSteps
 }
 
 export const RIBBON = { halfW: 0.106, halfT: 0.024 };
-export const GAP: number = dbg.gap ?? 0.05; // fraction of loop left open
+export const GAP = 0.05; // fraction of loop left open
 const SLANT = 0.011; // slanted cut, in loop fraction across the width
 
 function sStart(x: number) {

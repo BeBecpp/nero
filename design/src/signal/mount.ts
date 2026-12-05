@@ -6,7 +6,8 @@
  * device can run WebGL2. If anything fails, the poster simply stays.
  *
  * Query params (for review + deterministic captures):
- *   ?mode=solid|wire|ascii  ?t=<seconds> (renders one still frame)  ?rm=1  ?q=low
+ *   ?mode=solid|wire|ascii  ?t=<seconds> (one still frame)  ?p=<0..1> (scroll progress, with ?t)
+ *   ?rm=1 (reduced motion)  ?q=low  ?nogl=1 (force the poster fallback)
  */
 import { SignalScene, type SignalMode } from './scene';
 
@@ -27,12 +28,6 @@ function webglOK() {
 }
 
 export function mountSignal(figure: HTMLElement) {
-  {
-    const q = new URLSearchParams(location.search);
-    const d: Record<string, number> = {};
-    for (const k of ['phase', 'gap', 'rx', 'ry', 'rz']) if (q.has(k)) d[k] = parseFloat(q.get(k)!);
-    (window as unknown as { __signalDebug: object }).__signalDebug = d;
-  }
   const stage = figure.querySelector<HTMLElement>('[data-signal-stage]');
   if (!stage) return;
   const params = new URLSearchParams(location.search);

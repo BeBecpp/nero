@@ -223,12 +223,12 @@ const html = `<!doctype html>
     <div class="wrap">
       <div class="chapter__head reveal">
         <p class="chapter__no mono" style="margin:0"><b>Ch. 01</b> Currently building</p>
-        <p class="chapter__aside mono" style="margin:0">Status: in development<br/>Role: co-founder</p>
+        <p class="chapter__aside mono" style="margin:0">Status: in development<br/>Role: co-founder (title tbc)</p>
       </div>
 
       <article class="zev reveal" aria-labelledby="ch1">
         <div class="zev__copy">
-          <p class="zev__name">ZEVQORA <small>/ since 2026</small></p>
+          <p class="zev__name">ZEVQORA <small>/ LLM optimisation</small></p>
           <h2 class="h2" id="ch1">Make AI lighter.</h2>
           <p class="zev__lede">An optimisation engineer for LLM applications. ZEVQORA finds the expensive paths in an AI product, tries deterministic or cheaper alternatives, replays representative traffic to measure the trade-offs — and leaves every change for a human to approve.</p>
           <ol class="steps">
