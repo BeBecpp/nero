@@ -5,11 +5,13 @@ import { Bug } from '@/components/Bug';
 import { HandNote } from '@/components/HandNote';
 import { lab } from '@/content/lab';
 import { tree } from '@/lib/source';
+import { pageMeta } from '@/lib/meta';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Lab',
   description: 'The Rabbit Hole: five interactive experiments — an ASCII renderer, strange attractors, a lensing black hole, an inference-cost model and a computational geometry playground. Each says exactly how faithful it is.',
-};
+  path: '/lab',
+});
 
 const toneLabel = { exact: 'exact maths', approx: 'approximation', illustrative: 'illustrative' } as const;
 

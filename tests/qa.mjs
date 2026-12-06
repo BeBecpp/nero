@@ -275,6 +275,28 @@ for (const [route, width] of [['/', 1440], ['/', 390], ['/work', 1440], ['/proof
   await c.close();
 }
 
+// ------------------------------------------------------------ SEO: canonical, share tags, robots, sitemap
+{
+  const meta = (html, re) => (html.match(re) || [])[1];
+  for (const route of ['/', '/work/subtalk', '/lab/black-hole', '/story']) {
+    const html = await (await fetch(BASE + route)).text();
+    const canon = meta(html, /<link rel="canonical" href="([^"]+)"/);
+    const ogUrl = meta(html, /<meta property="og:url" content="([^"]+)"/);
+    const ogImg = meta(html, /<meta property="og:image" content="([^"]+)"/);
+    const want = route === '/' ? '' : route;
+    check(`seo ${route}: canonical + og:url point at this page`, canon && canon.endsWith(want || '.app') && ogUrl === canon, `${canon} / ${ogUrl}`);
+    check(`seo ${route}: og:image set`, !!ogImg, ogImg);
+  }
+  const robots = await (await fetch(BASE + '/robots.txt')).text();
+  check('seo robots.txt allows crawl and names sitemap', /Allow: \//.test(robots) && /Sitemap: .*\/sitemap\.xml/.test(robots));
+  const sm = await (await fetch(BASE + '/sitemap.xml')).text();
+  const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+  const missing = ROUTES.filter((r) => !locs.includes(r));
+  check('seo sitemap lists every tested route', missing.length === 0, missing.length ? `missing ${missing.join(' ')}` : `${locs.length} urls`);
+  const og = await fetch(BASE + '/og.jpg');
+  check('seo share card served', og.ok && og.headers.get('content-type')?.includes('image/jpeg'));
+}
+
 await browser.close();
 fs.writeFileSync(path.join(OUT, 'qa.json'), JSON.stringify(results, null, 2));
 console.log(`\n${results.pass} passed, ${results.fail} failed. Report: tests/report/qa.json`);

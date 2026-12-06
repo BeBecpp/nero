@@ -6,6 +6,7 @@ import { Bug } from '@/components/Bug';
 import { HandNote } from '@/components/HandNote';
 import { LabLoader } from '@/components/lab/LabLoader';
 import { getLab, lab } from '@/content/lab';
+import { pageMeta } from '@/lib/meta';
 
 export const dynamicParams = false;
 
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const x = getLab(slug);
   if (!x) return {};
-  return { title: `${x.title} — Lab`, description: `${x.line} ${x.fidelity}.`, openGraph: { images: [{ url: x.poster.src, width: x.poster.width, height: x.poster.height, alt: x.poster.alt }] } };
+  return pageMeta({ title: `${x.title} — Lab`, description: `${x.line} ${x.fidelity}.`, path: `/lab/${x.slug}`, image: { url: x.poster.src, width: x.poster.width, height: x.poster.height, alt: x.poster.alt } });
 }
 
 const toneTag = { exact: 'tag--verified', approx: 'tag--signal', illustrative: 'tag--pending' } as const;

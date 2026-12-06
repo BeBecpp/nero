@@ -4,8 +4,9 @@ import { Bug } from '@/components/Bug';
 import { HandNote } from '@/components/HandNote';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { channels } from '@/content/site';
+import { pageMeta } from '@/lib/meta';
 
-export const metadata: Metadata = { title: 'Contact', description: 'Say hi to Nero — GitHub, X, or a short message.' };
+export const metadata: Metadata = pageMeta({ title: 'Contact', description: 'Say hi to Nero — GitHub, X, or a short message.', path: '/contact' });
 
 export default function ContactPage() {
   const live = channels.filter((c) => c.status === 'verified');

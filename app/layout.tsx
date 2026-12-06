@@ -8,6 +8,7 @@ import { Nav } from '@/components/site/Nav';
 import { RevealObserver } from '@/components/site/RevealObserver';
 import { Terminal } from '@/components/site/Terminal';
 import { site } from '@/content/site';
+import { OG_IMAGE } from '@/lib/meta';
 
 const display = localFont({ src: './fonts/bricolage-grotesque-latin-standard.woff2', variable: '--f-display', weight: '200 800', display: 'swap', preload: true });
 const body = localFont({ src: './fonts/geist-variable.woff2', variable: '--f-body', weight: '100 900', display: 'swap', preload: true });
@@ -26,8 +27,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.title, template: '%s — Nero' },
   description: site.description,
-  openGraph: { title: site.title, description: site.description, type: 'website', url: site.url, siteName: 'Nero' },
-  twitter: { card: 'summary_large_image', title: site.title, description: site.description },
+  openGraph: { title: site.title, description: site.description, type: 'website', url: site.url, siteName: 'Nero', images: [OG_IMAGE] },
+  twitter: { card: 'summary_large_image', title: site.title, description: site.description, images: [OG_IMAGE.url] },
   icons: { icon: '/brand/nero-mark.svg' },
 };
 
