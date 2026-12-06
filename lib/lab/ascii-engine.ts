@@ -7,6 +7,7 @@ import { MarchingCubes } from 'three/examples/jsm/objects/MarchingCubes.js';
 import { AsciiPass } from '../gl/ascii';
 import { COLORS, FrameLoop, buildSoftboxEnvironment, createRenderer, monoFamily } from '../gl/core';
 import { buildSignalGeometry } from '../gl/signal/geometry';
+import { bindDrag } from './drag';
 
 export type AsciiShape = 'knot' | 'signal' | 'ico' | 'gyroid';
 export type AsciiMapping = 'luminance' | 'depth';
@@ -76,6 +77,7 @@ export class AsciiEngine {
   private rot = new THREE.Euler(0.35, 0.4, 0);
   private vel = new THREE.Vector2(0, 0);
   private dragging = false;
+  private unbind: () => void = () => {};
   private needs = true;
   private lowGyroid = false;
   onFrame?: () => void;
@@ -193,29 +195,32 @@ export class AsciiEngine {
   }
 
   private bindInput() {
-    const h = this.host;
-    h.addEventListener('pointerdown', this.onDown);
-    window.addEventListener('pointermove', this.onMove);
-    window.addEventListener('pointerup', this.onUp);
+    this.unbind = bindDrag(this.host, {
+      onStart: () => {
+        this.dragging = true;
+        this.host.classList.add('is-dragging');
+      },
+      onDrag: (px, py, r) => {
+        const dx = (px / r.width) * 4;
+        const dy = (py / r.height) * 3;
+        this.vel.set(dx, dy);
+        this.rotateBy(dx, dy);
+      },
+      onPinch: (k) => this.zoom(k),
+      onEnd: () => {
+        this.dragging = false;
+        this.host.classList.remove('is-dragging');
+        this.loop.kick();
+      },
+    });
   }
-  private onDown = (e: PointerEvent) => {
-    if (e.button !== 0) return;
-    this.dragging = true;
-    this.host.classList.add('is-dragging');
-  };
-  private onMove = (e: PointerEvent) => {
-    if (!this.dragging) return;
-    const r = this.host.getBoundingClientRect();
-    const dx = (e.movementX / r.width) * 4;
-    const dy = (e.movementY / r.height) * 3;
-    this.vel.set(dx, dy);
-    this.rotateBy(dx, dy);
-  };
-  private onUp = () => {
-    if (!this.dragging) return;
-    this.dragging = false;
-    this.host.classList.remove('is-dragging');
-  };
+
+  /** k > 1 moves the camera closer. */
+  zoom(k: number) {
+    this.camera.position.z = THREE.MathUtils.clamp(this.camera.position.z / k, 3.6, 9);
+    this.needs = true;
+    this.loop.kick();
+  }
 
   private tick = (dt: number) => {
     let moving = false;
@@ -263,9 +268,7 @@ export class AsciiEngine {
   dispose() {
     this.loop.dispose();
     this.ro.disconnect();
-    this.host.removeEventListener('pointerdown', this.onDown);
-    window.removeEventListener('pointermove', this.onMove);
-    window.removeEventListener('pointerup', this.onUp);
+    this.unbind();
     this.disposables.forEach((d) => d.dispose());
     this.ascii.dispose();
     this.ascii.canvas.remove();

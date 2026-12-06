@@ -95,6 +95,8 @@ export default function AsciiStudio({ poster }: { poster: Poster }) {
     else if (e.key === 'ArrowRight') eng.current?.rotateBy(step, 0);
     else if (e.key === 'ArrowUp') eng.current?.rotateBy(0, -step);
     else if (e.key === 'ArrowDown') eng.current?.rotateBy(0, step);
+    else if (e.key === '+' || e.key === '=') eng.current?.zoom(1.08);
+    else if (e.key === '-' || e.key === '_') eng.current?.zoom(1 / 1.08);
     else if (e.key === ' ') set('playing', !p.playing);
     else if (e.key.toLowerCase() === 'c') copy();
     else return;
@@ -109,7 +111,7 @@ export default function AsciiStudio({ poster }: { poster: Poster }) {
         ref={host}
         poster={poster}
         state={state}
-        label="ASCII Studio: a rotating 3D shape drawn in monospace characters. Arrow keys rotate, space pauses, C copies the frame."
+        label="ASCII Studio: a rotating 3D shape drawn in monospace characters. Drag or arrow keys rotate, pinch or plus and minus zoom, space pauses, C copies the frame."
         onKeyDown={onKey}
         className="xp-stage--ascii"
         overlay={

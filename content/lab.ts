@@ -37,7 +37,7 @@ export const lab: LabExperiment[] = [
     tech: 'three.js · offscreen render target · Canvas 2D glyph atlas',
     poster: { src: '/lab/ascii.webp', width: 1200, height: 900, alt: 'A torus knot drawn entirely in monospace characters: dense @ and # glyphs on the lit side fading to dots in shadow.' },
     controls: ['Shape: torus knot, the Signal ribbon, icosahedron, gyroid', 'Mapping: luminance or depth', 'Glyph ramp', 'Cell size', 'Exposure and gamma', 'Vermilion rim light', 'Copy the frame as plain text'],
-    keys: [['← → ↑ ↓', 'rotate'], ['Space', 'pause / play'], ['C', 'copy frame']],
+    keys: [['Drag / ← → ↑ ↓', 'rotate'], ['Pinch / + −', 'zoom'], ['Space', 'pause / play'], ['C', 'copy frame']],
     concept: [
       'The scene is rendered into a tiny offscreen target with exactly one texel per character cell, using the real aspect ratio of a monospace glyph. Each texel is read back, converted to perceptual luminance and used to pick a character from a ramp ordered by ink coverage — sparse glyphs for shadow, dense ones for light.',
       'Depth mode swaps every material for a shader that writes linear camera depth instead of shading, so near surfaces become dense glyphs and far ones fade out. The alpha channel is the silhouette, so the background stays empty instead of filling with spaces-that-are-dots.',
@@ -68,7 +68,7 @@ export const lab: LabExperiment[] = [
     tech: 'three.js Points · RK4 on the CPU · half-float trail buffer',
     poster: { src: '/lab/attractors.webp', width: 1200, height: 900, alt: 'The Lorenz attractor as a cloud of glowing particles tracing its two butterfly-wing lobes, bone-white with vermilion where particles move fastest.' },
     controls: ['System: Lorenz, Aizawa, Thomas', 'Parameters of each system', 'Start: on the attractor, or all in one tiny cube', 'Particle count', 'Time scale', 'Trail persistence', 'Re-seed'],
-    keys: [['Drag / ← →', 'orbit'], ['Space', 'pause / play'], ['R', 're-seed']],
+    keys: [['Drag / ← → ↑ ↓', 'orbit'], ['Pinch / + −', 'zoom'], ['Space', 'pause / play'], ['R', 're-seed']],
     concept: [
       'A strange attractor is the shape a chaotic system settles onto. By default the particles start spread along one long trajectory, so the shape is there at once and you watch it flow. Switch Start to “Tiny cube” and every particle begins within a hair of the others: the equations pull them apart exponentially fast, yet none leaves the attractor — so the cloud draws a shape no single trajectory can predict.',
       'Every frame, each particle is advanced with fourth-order Runge–Kutta. Colour encodes speed: bone at rest, vermilion where the flow is fastest. Trails are a decaying half-float buffer, not stored history.',
@@ -97,7 +97,7 @@ export const lab: LabExperiment[] = [
     tech: 'Fragment shader · photon geodesics · procedural disk and sky',
     poster: { src: '/lab/black-hole.webp', width: 1200, height: 900, alt: 'A black disc ringed by a thin bright photon ring; the accretion disk wraps over the top and under the bottom of the hole because its light is bent.' },
     controls: ['Inclination', 'Mass (Schwarzschild radius)', 'Accretion disk on / off', 'Sky: stars or coordinate grid', 'Step quality'],
-    keys: [['Drag / ← → ↑ ↓', 'orbit and tilt'], ['Space', 'pause / play']],
+    keys: [['Drag / ← → ↑ ↓', 'orbit and tilt'], ['Pinch / + −', 'zoom'], ['Space', 'pause / play']],
     concept: [
       'Each pixel fires a light ray from the camera. In the plane of its motion, a photon near a non-rotating mass follows the orbit equation below, where u = 1/r. Written in Cartesian form it becomes a simple acceleration that the shader integrates step by step.',
       'If the ray falls inside the event horizon the pixel is black. If it crosses the disk plane between the innermost stable orbit (3 rₛ) and the outer edge, it picks up disk colour — more than once if it loops around, which is what draws the thin secondary images and the photon ring. Otherwise it escapes and samples the sky in its final, bent direction.',
@@ -111,6 +111,7 @@ export const lab: LabExperiment[] = [
       'Light paths only: there is no relativistic Doppler beaming (the approaching side of a real disk is far brighter), no gravitational redshift and no time delay.',
       'The disk is a procedural texture, not a fluid or radiative-transfer simulation.',
       'Semi-implicit Euler integration with a few hundred steps per pixel — accurate enough to show the photon ring, not a research-grade ray tracer.',
+      'Resolution is adaptive: the renderer lowers the pixel count to hold the frame rate and shows the current resolution and step count on the stage. While you drag, it also uses fewer, larger steps; when the camera and disk are still it redraws once at the full step quality. Adaptation changes sharpness and step accuracy, never the equations.',
     ],
     docs: [
       { label: 'Riccardo Antonelli — the Cartesian trick, explained', href: 'https://rantonels.github.io/starless/' },
