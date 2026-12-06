@@ -7,16 +7,10 @@ import { ArrowDR } from '@/components/icons';
 import { getProject } from '@/content/projects';
 import { published } from '@/content/proof/load';
 import { evidenceLabel, typeLabel } from '@/content/proof/schema';
+import { lab } from '@/content/lab';
 import { chapters } from '@/content/story';
 import { diagram } from '@/lib/svg';
 
-const LAB = [
-  ['ascii', 'ASCII studio', 'geometry → luminance → glyphs'],
-  ['attractors', 'Strange attractors', 'Lorenz · Aizawa · Thomas'],
-  ['black-hole', 'Bent light', 'Schwarzschild lensing, approximated'],
-  ['inference', 'Lighter inference', 'illustrative, not measured'],
-  ['geometry', 'Delaunay / Voronoi', 'click to add a point'],
-] as const;
 
 export default function Home() {
   const px = getProject('parallax-x')!;
@@ -326,7 +320,7 @@ export default function Home() {
               <Link className="btn btn--ghost" href="/lab">Enter the lab <ArrowDR /></Link>
             </div>
             <ol className="hlab__list reveal">
-              {LAB.map(([slug, title, note], i) => (
+              {lab.map(({ slug, title, line: note }, i) => (
                 <li key={slug} style={{ ['--d' as string]: i }}>
                   <Link href={`/lab/${slug}`}>
                     <span className="mono hlab__depth">−{String((i + 1) * 100).padStart(3, '0')}m</span>

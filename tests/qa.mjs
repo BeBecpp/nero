@@ -215,6 +215,33 @@ for (const route of ROUTES) {
   await c2.close();
 }
 
+{
+  // Lab keyboard + offscreen pausing of every WebGL surface
+  const c = await ctx({ viewport: { width: 1440, height: 900 } });
+  const page = await c.newPage();
+  await page.goto(BASE + '/lab/geometry', { waitUntil: 'load' });
+  await page.waitForTimeout(1500);
+  await page.locator('[aria-label^="Geometry playground"]').focus();
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(200);
+  check('lab geometry: Enter adds a point (announced)', /Point added/.test((await page.locator('.sr-only[aria-live]').allInnerTexts()).join(' ')));
+  await c.close();
+  for (const route of ['/', '/story', '/lab/ascii', '/lab/attractors', '/lab/black-hole']) {
+    const c2 = await ctx({ viewport: { width: 1440, height: 900 } });
+    const p = await c2.newPage();
+    await p.addInitScript(() => { window.__raf = 0; const o = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = (cb) => { window.__raf++; return o(cb); }; });
+    await p.goto(BASE + route, { waitUntil: 'load' });
+    await p.waitForTimeout(3500);
+    const rate = async () => { const a = await p.evaluate(() => window.__raf); await p.waitForTimeout(1000); return (await p.evaluate(() => window.__raf)) - a; };
+    const on = await rate();
+    await p.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await p.waitForTimeout(1200);
+    const off = await rate();
+    check(`${route}: rendering pauses offscreen`, on > 0 && off === 0, `rAF/s visible ${on}, offscreen ${off}`);
+    await c2.close();
+  }
+}
+
 // ------------------------------------------------------------ performance (lab numbers, SwiftShader, no throttling)
 for (const [route, width] of [['/', 1440], ['/', 390], ['/work', 1440], ['/proof', 390], ['/story', 1440], ['/lab', 1440]]) {
   const c = await ctx({ viewport: { width, height: width < 600 ? 844 : 900 } });
