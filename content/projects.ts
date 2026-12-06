@@ -22,6 +22,8 @@ export type Media = {
   credit?: string;
   kind?: 'screenshot' | 'figure' | 'logo' | 'mascot' | 'concept';
   phone?: boolean;
+  /** Optional responsive variants of the same image, e.g. '/a-800.webp 800w, /a-1440.webp 1440w'. */
+  srcSet?: string;
 };
 
 export type ArchStep = { label: string; detail?: string; planned?: boolean };
@@ -132,6 +134,7 @@ export const projects: Project[] = [
     ],
     hero: {
       src: '/projects/parallax-x-explore-1440.webp',
+      srcSet: '/projects/parallax-x-explore-800.webp 800w, /projects/parallax-x-explore-1440.webp 1440w',
       width: 1440,
       height: 900,
       alt: 'PARALLAX X explorer: MOLA shaded relief of the Medusae Fossae region with a location selector, rover preview and a banner reporting that the pre-registered validation failed.',

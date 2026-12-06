@@ -77,6 +77,8 @@ export function SignalFigure({
         const low = core.lowTier();
         // decided at construction: only if the poster has not appeared yet
         const glyphArrival = intro && performance.now() < 1150;
+        // claim the stage now: shader compilation can outlast the poster's CSS delay
+        if (glyphArrival) figure.dataset.booting = '';
         const s = new SignalScene(canvas, host, {
           quality: low ? 'low' : 'high',
           dprCap: low ? 1.5 : 2,

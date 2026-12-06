@@ -149,7 +149,7 @@ export default function Home() {
             <Link className="proj__media" href="/work/parallax-x" aria-label="PARALLAX X case study">
               <div className="frame frame--main">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={px.hero!.src} width={1440} height={900} loading="lazy" decoding="async" alt={px.hero!.alt} />
+                <img src={px.hero!.src} srcSet={px.hero!.srcSet} sizes="(max-width: 900px) 100vw, 60vw" width={1440} height={900} loading="lazy" decoding="async" alt={px.hero!.alt} />
               </div>
               <div className="frame frame--phone">
                 {/* eslint-disable-next-line @next/next/no-img-element */}

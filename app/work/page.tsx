@@ -20,7 +20,7 @@ function Plate({ p, i }: { p: Project; i: number }) {
       <Link href={`/work/${p.slug}`} className="plate__media" aria-label={`${p.name} case study`} style={p.accent ? ({ ['--pa' as string]: p.accent }) : undefined}>
         {media ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={media.src} alt={media.alt} width={media.width} height={media.height} loading="lazy" decoding="async" className={media.phone ? 'is-phone' : media.kind === 'figure' ? 'is-figure' : ''} />
+          <img src={media.src} srcSet={media.srcSet} sizes={media.srcSet ? '(max-width: 900px) 100vw, 60vw' : undefined} alt={media.alt} width={media.width} height={media.height} loading="lazy" decoding="async" className={media.phone ? 'is-phone' : media.kind === 'figure' ? 'is-figure' : ''} />
         ) : p.logo ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={p.logo.src} alt={p.logo.alt} width={p.logo.width} height={p.logo.height} loading="lazy" className={`plate__logo plate__logo--${p.logo.tone ?? 'dark'}`} />
