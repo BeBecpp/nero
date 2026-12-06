@@ -28,19 +28,31 @@ export default function Home() {
               <p className="hello mono">Hey, internet. I’m Nero.</p>
               <h1 className="h1" id="h1">
                 <span>
-                  Build<span className="dot">.</span>
+                  <span className="ln">
+                    <span className="ln__in">
+                      Build<span className="dot">.</span>
+                    </span>
+                  </span>
                 </span>
                 <span className="b">
-                  Break<span className="dot">.</span>
+                  <span className="ln">
+                    <span className="ln__in" data-text="Break.">
+                      Break<span className="dot">.</span>
+                    </span>
+                  </span>
                   <HandNote text="(on purpose)" seed={11} size={1.15} className="note-hero" arrow={{ from: [20, 46], to: [4, 70], bow: 10, seed: 3 }} box={[160, 80]} />
                 </span>
                 <span className="r">
-                  Repeat<span className="dot">.</span>
+                  <span className="ln">
+                    <span className="ln__in">
+                      Repeat<span className="dot">.</span>
+                    </span>
+                  </span>
                 </span>
               </h1>
               <HandNote text="(on purpose)" seed={12} size={1} className="note-hero-m" />
               <p className="intro">
-                I’m <strong>Bayarbayasgalan Enkhtulga</strong>, a student technical founder and independent builder from Mongolia. I explore AI systems, defensive security, and the strange problems that turn curiosity into code.
+                I’m <strong>Bayarbayasgalan Enkhtulga</strong>, a student technical founder and independent builder from Mongolia. I explore AI systems, defensive security, research and robotics — and the strange problems that turn curiosity into code.
               </p>
               <div className="cta">
                 <Link className="btn" href="/work">
@@ -58,7 +70,7 @@ export default function Home() {
               <span className="live-dot" aria-hidden="true" />
               Currently building ZEVQORA <em>— making AI lighter.</em>
             </p>
-            <span className="disc">AI systems / defensive security / research / robotics</span>
+            <span className="disc">AI / security / research / robotics / companies</span>
             <a className="status__down" href="#work">
               01 · Work <span aria-hidden="true">↓</span>
             </a>

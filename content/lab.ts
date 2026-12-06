@@ -2,7 +2,9 @@
  * THE RABBIT HOLE — the Lab. Five experiments, each with its concept, the maths
  * actually implemented, an honest fidelity label and a link to its source.
  */
-const SRC = 'https://github.com/BeBecpp/nero/blob/main';
+import { REPO, SOURCE_REF } from '@/lib/source';
+
+const SRC = `${REPO}/blob/${SOURCE_REF}`;
 
 export type LabExperiment = {
   slug: 'ascii' | 'attractors' | 'black-hole' | 'inference' | 'geometry';

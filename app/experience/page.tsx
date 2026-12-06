@@ -3,7 +3,7 @@ import Link from 'next/link';
 import '@/styles/rooms.css';
 import { Bug } from '@/components/Bug';
 import { HandNote } from '@/components/HandNote';
-import { Verify } from '@/components/work/Verify';
+import { Verify, VerifyKey } from '@/components/work/Verify';
 import { roles } from '@/content/experience';
 
 export const metadata: Metadata = { title: 'Experience', description: 'Roles, teams and organisations: founder journey, hackathon teams, research and community — each title marked with its source.' };
@@ -43,7 +43,7 @@ export default function ExperiencePage() {
           <li key={r.id} className={`xp__item xp__item--${r.kind} reveal`}>
             <div className="xp__when mono">
               <span>{r.when}</span>
-              {r.whenStatus !== 'verified' && <Verify status={r.whenStatus} label={r.whenStatus === 'confirm' ? 'dates tbc' : undefined} />}
+              {r.whenStatus === 'owner' && <Verify status="owner" />}
             </div>
             <div className="xp__main">
               <p className="mono xp__kind">{KIND[r.kind]}{r.status ? ` · ${r.status}` : ''}</p>
@@ -70,7 +70,10 @@ export default function ExperiencePage() {
         ))}
       </ol>
       <div className="wrap xp-end">
-        <p className="mono">No job titles are invented here. If you worked with me and something is wrong, <Link href="/contact">tell me</Link>.</p>
+        <div>
+          <p className="mono">No job titles are invented here. If you worked with me and something is wrong, <Link href="/contact">tell me</Link>.</p>
+          <VerifyKey />
+        </div>
         <Bug pose="asleep" width={88} />
       </div>
     </>

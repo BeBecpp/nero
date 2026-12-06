@@ -3,7 +3,11 @@
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 
-/** Adds .is-in to .reveal / .hand.draw elements as they enter. Content is visible without JS. */
+/**
+ * Adds .is-in to .reveal / .hand.draw elements as they enter.
+ * Nothing is hidden before hydration (fast LCP on slow networks): on mount, what is already
+ * on screen is marked in, then <html class="rv"> arms the fade for everything below the fold.
+ */
 export function RevealObserver() {
   const path = usePathname();
   useEffect(() => {
@@ -12,6 +16,12 @@ export function RevealObserver() {
       els.forEach((el) => el.classList.add('is-in'));
       return;
     }
+    const vh = window.innerHeight;
+    for (const el of els) {
+      const r = el.getBoundingClientRect();
+      if (el.classList.contains('reveal') && r.top < vh && r.bottom > 0) el.classList.add('is-in');
+    }
+    document.documentElement.classList.add('rv');
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {

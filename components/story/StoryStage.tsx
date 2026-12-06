@@ -15,7 +15,6 @@ const FRAMES = {
 declare global {
   interface Window {
     __story?: Stage;
-    __storyCap?: boolean;
   }
 }
 
@@ -37,7 +36,6 @@ export function StoryStage({ chapters }: { chapters: StageChapter[] }) {
   const stage = useRef<Stage | null>(null);
   const [active, setActive] = useState<StageChapter>(chapters[0]);
   const [state, setState] = useState<'poster' | 'live' | 'fallback'>('poster');
-  const [cap, setCap] = useState<StoryScene | null>(null);
 
   // which chapter is at the centre line
   useEffect(() => {
@@ -61,8 +59,6 @@ export function StoryStage({ chapters }: { chapters: StageChapter[] }) {
     const el = host.current;
     if (!el) return;
     const params = new URLSearchParams(location.search);
-    const capture = params.get('storycap') as StoryScene | null;
-    if (capture) setCap(capture);
     const mq = matchMedia('(min-width: 1024px)');
     let disposed = false;
     let booted = false;
@@ -83,19 +79,11 @@ export function StoryStage({ chapters }: { chapters: StageChapter[] }) {
         el.appendChild(canvas);
         const s = new StageClass(canvas, el, {
           low: core.lowTier(),
-          reducedMotion: core.prefersReducedMotion() || !!capture,
+          reducedMotion: core.prefersReducedMotion(),
           onLost: () => setState('fallback'),
         });
         stage.current = s;
         window.__story = s;
-        if (capture) {
-          await document.fonts.ready;
-          s.setFrame({ x: 0, y: 0 }, true);
-          s.renderStill(capture, 6, 0.5);
-          setState('live');
-          requestAnimationFrame(() => (window.__storyCap = true));
-          return;
-        }
         // compile the other acts while the reader is still on the first one
         const idle = (window as unknown as { requestIdleCallback?: (cb: () => void) => number }).requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 400));
         idle(() => !disposed && s.prewarm(chapters.map((c) => c.scene)));
@@ -110,13 +98,13 @@ export function StoryStage({ chapters }: { chapters: StageChapter[] }) {
     let io: IntersectionObserver | null = null;
     const arm = () => {
       if (booted) return;
-      if (!capture && !mq.matches) return;
+      if (!mq.matches) return;
       io = new IntersectionObserver(
         ([e]) => {
           if (!e.isIntersecting) return;
           io?.disconnect();
           const idle = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: object) => number }).requestIdleCallback;
-          if (idle && !capture) idle(() => void boot(), { timeout: 900 });
+          if (idle) idle(() => void boot(), { timeout: 900 });
           else void boot();
         },
         { rootMargin: '300px' },
@@ -139,13 +127,12 @@ export function StoryStage({ chapters }: { chapters: StageChapter[] }) {
   // drive the stage: scene + framing + progress
   useEffect(() => {
     const s = stage.current;
-    if (!s || cap) return;
+    if (!s) return;
     s.setScene(active.scene);
     s.setFrame(FRAMES[active.layout]);
-  }, [active, state, cap]);
+  }, [active, state]);
 
   useEffect(() => {
-    if (cap) return;
     let raf = 0;
     const on = () => {
       if (raf) return;
@@ -163,25 +150,23 @@ export function StoryStage({ chapters }: { chapters: StageChapter[] }) {
       window.removeEventListener('scroll', on);
       cancelAnimationFrame(raf);
     };
-  }, [active, state, cap]);
+  }, [active, state]);
 
-  const scene = cap ?? active.scene;
-  const label = cap ? '' : active.label;
+  const scene = active.scene;
+  const label = active.label;
   return (
-    <div className="story-stage" data-state={state} data-layout={cap ? 'cap' : active.layout} data-cap={cap ? '' : undefined} aria-hidden="true">
+    <div className="story-stage" data-state={state} data-layout={active.layout} aria-hidden="true">
       <div className="story-stage__host" ref={host}>
         {chapters.map((c) => (
           // eslint-disable-next-line @next/next/no-img-element
           <img key={c.scene} className="story-stage__poster" data-on={c.scene === scene ? '' : undefined} src={`/story/${c.scene}.webp`} alt="" width={1200} height={1200} loading="lazy" decoding="async" />
         ))}
       </div>
-      {!cap && (
-        <p className="story-stage__label mono">
-          <span className="story-stage__dot" />
-          {label}
-          <span className="story-stage__mode">{state === 'live' ? 'real-time' : 'still frame'}</span>
-        </p>
-      )}
+      <p className="story-stage__label mono">
+        <span className="story-stage__dot" />
+        {label}
+        <span className="story-stage__mode">{state === 'live' ? 'real-time' : 'still frame'}</span>
+      </p>
     </div>
   );
 }

@@ -21,7 +21,7 @@ const OUT = path.resolve('tests/report');
 const SHOTS = path.join(OUT, 'shots');
 fs.mkdirSync(SHOTS, { recursive: true });
 
-const ROUTES = (process.env.ROUTES || '/,/work,/work/parallax-x,/work/zevqora,/work/glyphproof-mn,/work/dolly,/story,/proof,/experience,/security,/lab,/lab/ascii,/lab/attractors,/lab/black-hole,/lab/inference,/lab/geometry,/contact').split(',');
+const ROUTES = (process.env.ROUTES || '/,/work,/work/parallax-x,/work/zevqora,/work/glyphproof-mn,/work/dolly,/work/subtalk,/work/aicad,/story,/proof,/experience,/security,/lab,/lab/ascii,/lab/attractors,/lab/black-hole,/lab/inference,/lab/geometry,/contact').split(',');
 const WIDTHS = [360, 390, 768, 1024, 1440, 1920];
 const results = { base: BASE, when: new Date().toISOString(), pass: 0, fail: 0, checks: [], axe: [], perf: [] };
 
@@ -225,6 +225,17 @@ for (const route of ROUTES) {
   await page.keyboard.press('Enter');
   await page.waitForTimeout(200);
   check('lab geometry: Enter adds a point (announced)', /Point added/.test((await page.locator('.sr-only[aria-live]').allInnerTexts()).join(' ')));
+  // source links are pinned to a commit, not to main
+  await page.goto(BASE + '/lab/ascii', { waitUntil: 'load' });
+  const srcs = await page.$$eval('a[href*="github.com/BeBecpp/nero/"]', (as) => as.map((a) => a.getAttribute('href')));
+  check('lab source links pinned to a commit', srcs.length > 0 && srcs.every((h) => /\/(blob|tree)\/[0-9a-f]{40}\//.test(h)), srcs[0]);
+  // evidence marks: no "In source" chips; owner marks explained by a key on the page
+  await page.goto(BASE + '/experience', { waitUntil: 'load' });
+  check('experience: owner marks have a key', (await page.locator('.vmark').count()) > 0 && (await page.locator('.vkey').count()) === 1);
+  check('experience: no verified chips', (await page.getByText('In source', { exact: true }).count()) === 0);
+  await page.goto(BASE + '/work/subtalk', { waitUntil: 'load' });
+  check('subtalk: no public repo link, type-plate cover', (await page.locator('a[href*="github.com/BeBecpp/subtalk" i]').count()) === 0 && (await page.locator('.cs__hero--type .tplate').count()) === 1);
+  check('subtalk: no private event names', !/galkhuu|akane|wedding/i.test(await page.content()));
   await c.close();
   for (const route of ['/', '/story', '/lab/ascii', '/lab/attractors', '/lab/black-hole']) {
     const c2 = await ctx({ viewport: { width: 1440, height: 900 } });

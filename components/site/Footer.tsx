@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { HandNote } from '@/components/HandNote';
+import { LocalTime } from '@/components/site/LocalTime';
 import { channels, contactNav, primaryNav, secondaryNav } from '@/content/site';
 
 export function Footer() {
@@ -47,6 +48,8 @@ export function Footer() {
         <div className="foot__base mono">
           <p>
             © 2026 Nero · built by hand in Mongolia · set in Bricolage Grotesque, Geist &amp; IBM Plex Mono · no trackers · press <kbd>`</kbd>
+            <br />
+            <LocalTime />
           </p>
           <HandNote text="still building." seed={41} size={1} className="foot__note" />
         </div>

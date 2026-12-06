@@ -38,7 +38,8 @@ export type Project = {
   summary: string;
   domains: ('AI' | 'Security' | 'Research' | 'Hardware' | 'Creative' | 'Web' | 'Community')[];
   stack: string[];
-  role: { text: string; status: Verify };
+  /** note: short qualifier shown with a non-verified status, e.g. "contribution to confirm". */
+  role: { text: string; status: Verify; note?: string };
   team?: string;
   credits?: string[];
   event?: string;
@@ -79,7 +80,7 @@ export const projects: Project[] = [
       'An optimisation engineer for LLM applications. ZEVQORA finds the expensive paths in an AI product, tries deterministic or cheaper alternatives, replays representative traffic to measure the trade-offs, and leaves every change for a human to approve.',
     domains: ['AI'],
     stack: ['LLM tracing', 'Replay evaluation', 'Human review'],
-    role: { text: 'Co-founder (exact title to confirm)', status: 'confirm' },
+    role: { text: 'Co-founder', status: 'confirm', note: 'title to confirm' },
     links: [],
     diagram: 'zevqora-flow',
     problem: [
@@ -119,7 +120,7 @@ export const projects: Project[] = [
       'An evidence-first Mars–Earth analog explorer for the wind-carved yardangs of the Medusae Fossae Formation. It turns terrain measurements into transparent field-test questions. Its own pre-registered validation failed, and the app says so on screen instead of hiding it.',
     domains: ['Research', 'Web'],
     stack: ['Next.js', 'TypeScript', 'Three.js', 'Python', 'rasterio', 'NumPy / SciPy', 'Vitest', 'pytest'],
-    role: { text: 'Team member and repository owner; personal contribution to confirm', status: 'confirm' },
+    role: { text: 'Team member and repository owner', status: 'confirm', note: 'contribution to confirm' },
     team: 'PARALLAX X team',
     credits: ['Concept films: Khuslen (V01D-404)'],
     event: 'NASA Space Apps Challenge 2026 · Ulaanbaatar',
@@ -250,7 +251,7 @@ export const projects: Project[] = [
       'A Windows-first, local-first production system for two cameras, a stereo microphone receiver, OBS Studio, local transcription and post-production handoff. Nothing is simulated: if a device or model is missing, the dependent action stays disabled.',
     domains: ['Hardware', 'AI'],
     stack: ['Python', 'FastAPI', 'SQLAlchemy', 'OpenCV', 'obs-websocket', 'faster-whisper', 'React', 'Vite', 'FFmpeg'],
-    role: { text: 'Team member — personal contribution to confirm', status: 'confirm' },
+    role: { text: 'Team member', status: 'confirm', note: 'contribution to confirm' },
     team: 'Dolly team (AdventureX 2026, Hangzhou)',
     event: 'AdventureX 2026 · Hangzhou',
     licence: 'Apache-2.0',
@@ -387,7 +388,7 @@ export const projects: Project[] = [
       'A wearable prototype for visually impaired people: four ultrasonic sensors detect obstacles at head and upper-body height in four directions, and an Android app speaks warnings in Mongolian.',
     domains: ['Hardware', 'AI'],
     stack: ['Arduino Uno / ESP32', 'HC-SR04 ×4', 'HC-05 / BLE', 'Python', 'Kivy', 'pyjnius', 'Android TTS'],
-    role: { text: 'Team member — role to confirm', status: 'confirm' },
+    role: { text: 'Team member', status: 'confirm', note: 'role to confirm' },
     team: 'Aura Guide team',
     links: [{ label: 'Source', href: gh('Aura_Guide'), kind: 'source' }],
     gallery: [
@@ -583,6 +584,88 @@ export const projects: Project[] = [
     limitations: ['Screenshots referenced in the README are missing from the repository.', 'Demo URL looks like a per-deployment preview.'],
     commit: '3195b38',
     updated: '2026-05-26',
+  },
+  {
+    slug: 'subtalk',
+    name: 'SubTalk',
+    year: 2026,
+    kind: 'Prototype',
+    status: 'Built for one private event',
+    line: 'Live captions that would rather say nothing than say something wrong.',
+    summary:
+      'A live caption engine for an existing Zoom meeting: speech recognition, language detection and translation into two languages at once, with guards that withhold uncertain names, numbers and references instead of guessing. Built for one private event; the event itself is not described here.',
+    domains: ['AI', 'Web'],
+    stack: ['Python 3.12', 'FastAPI', 'faster-whisper', 'Claude API', 'Zoom caption API', 'WebSockets'],
+    role: { text: 'Builder', status: 'owner' },
+    links: [],
+    problem: [
+      'Guests following a live speech in another language need captions within seconds, and a wrong caption (a misheard name, an invented reference, a dropped “not”) is worse than none.',
+      'The tool must never be able to change the meeting itself.',
+    ],
+    architecture: [
+      { label: 'Audio sender', detail: 'Mixer input on the Zoom host computer, streamed over the LAN.' },
+      { label: 'VAD + Whisper', detail: 'Voice activity detection, then local speech recognition on a GPU machine.' },
+      { label: 'Language decision', detail: 'Uncertain language is withheld, not guessed.' },
+      { label: 'Glossary + citation guard', detail: 'Names, numbers, terms and references are checked against a reviewed glossary.' },
+      { label: 'Translation', detail: 'Both target languages from one Claude request.' },
+      { label: 'Caption gate → Zoom', detail: 'Sequenced POSTs to the meeting’s caption URL; output starts off after every restart; E-STOP.' },
+    ],
+    decisions: [
+      { title: 'Silence over invention', body: 'Garbled recognition, invented references, names and numbers are withheld. References, numbers and negations are treated as unbreakable units when captions are split.' },
+      { title: 'Caption URL only', body: 'SubTalk holds only the caption token: no Zoom credentials, so it cannot touch attendees, audio, video or the invitation.' },
+      { title: 'Evidence levels', body: 'Every result in the repo is labelled mock, live-API, HTTP-accepted, observed or pending, so a test pass is never mistaken for a real-world result.' },
+    ],
+    contribution: [{ text: 'Repository authored under the owner’s GitHub account.', status: 'owner' }],
+    evidence: [
+      { label: 'Automated tests', value: '457 unit and integration tests passing on Python 3.12 and 3.13 (mock mode), plus 11 browser end-to-end tests.' },
+      { label: 'Translation latency', value: 'p50 1.64 s, p95 2.39 s over 52 live API cases.' },
+      { label: 'Zoom delivery', value: 'Caption POST p50 0.49 s over 13 requests in a real test meeting; captions observed in the Zoom web client.' },
+      { label: 'Soak test', value: '120 s with injected Zoom and API faults: 0 safety violations, memory flat.' },
+    ],
+    limitations: [
+      'GPU speech-recognition latency and accuracy on real audio were not yet measured when the repo was last updated.',
+      'Whether it ran at the event is not stated in the source, so it is not claimed here.',
+      'No public link: the public repository also contains private event documents.',
+    ],
+    ai: 'The repository includes a CLAUDE.md, indicating Claude Code was used during development; translation itself runs on the Claude API.',
+    ownerReview: [
+      'Remove the private event documents (event/ folder, names in README and glossary) from the public repo and its history before linking it',
+      'Confirm whether SubTalk ran at the event, and how it went',
+    ],
+    commit: '0ecb2db',
+    updated: '2026-11-05',
+  },
+  {
+    slug: 'aicad',
+    name: 'AiCAD',
+    year: 2026,
+    kind: 'Prototype',
+    status: 'Prototype',
+    line: 'Marked-up floor plans in, clean CAD out. Unknown numbers become questions.',
+    summary:
+      'Turns a photo, PDF or DWG of a printed floor plan with hand-drawn red and blue markup into clean, layered CAD geometry, and lists every dimension it could not read as a question instead of guessing.',
+    domains: ['AI', 'Research'],
+    stack: ['Python', 'OpenCV', 'Shapely', 'ezdxf', 'PyMuPDF', 'Claude API'],
+    role: { text: 'Builder', status: 'owner' },
+    links: [{ label: 'Source', href: gh('AiCAD'), kind: 'source' }],
+    problem: ['Clients mark up printed office plans by hand; redrawing those notes into CAD is slow and easy to get wrong.'],
+    architecture: [
+      { label: 'Photo normalise', detail: 'Rotation, lighting, column detection; a homography from the grid dimensions maps pixels to millimetres.' },
+      { label: 'Vectorise', detail: 'Printed ink to straight walls; doubled walls split, coordinates snapped to the grid, door arcs fitted with RANSAC.' },
+      { label: 'Markup', detail: 'Red notes become clean symbols; a written number places the element at exactly that distance with a real DIMENSION.' },
+      { label: 'DXF layers', detail: 'Grid, walls, doors, columns, dimensions, notes and checks on standard layers.' },
+      { label: 'Vision reading', detail: 'Reading room names and dimensions with a vision model.', planned: true },
+    ],
+    decisions: [
+      { title: 'Never guess a number', body: '“Sketch = intent, written number = precision, catalogue = real size.” Any number it cannot read is written to a questions list.' },
+      { title: 'Client drawings stay private', body: 'Plans, outputs and job data are excluded from the public repository.' },
+    ],
+    contribution: [{ text: 'Repository authored under the owner’s GitHub account.', status: 'owner' }],
+    evidence: [{ label: 'Results', value: 'None published: every input is a client drawing, so there are no screenshots or accuracy figures to show.' }],
+    limitations: ['No automated tests in the repository.', 'Reading the page is still done by hand in a job file; the vision step is planned.', 'DWG output depends on an external converter.'],
+    ownerReview: ['Confirm the public repo name and package name do not identify a client', 'A synthetic sample plan would allow a real before/after figure'],
+    commit: 'a29ec56',
+    updated: '2026-11-12',
   },
 ];
 

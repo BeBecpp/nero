@@ -71,6 +71,7 @@
     align-self: start;
     position: sticky;
     top: 0;
+    height: 100vh;
     height: 100svh;
     z-index: 0;
     overflow: hidden;
@@ -112,7 +113,7 @@
   .story-stage__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--signal); }
   .story-stage__mode { color: #6d6d73; border-left: 1px solid var(--divider); padding-left: 10px; }
 
-  .chapter-s { min-height: 150svh; display: flex; align-items: center; padding: 18svh 0; }
+  .chapter-s { min-height: 150vh; min-height: 150svh; display: flex; align-items: center; padding: 18svh 0; }
   .chapter-s__wrap { width: 100%; }
   .chapter-s--left .chapter-s__col { width: min(46%, 640px); }
   .chapter-s--right .chapter-s__col { width: min(44%, 620px); margin-left: auto; }
@@ -165,9 +166,3 @@
 @media (prefers-reduced-motion: reduce) {
   .story-stage__poster, .story-stage__host canvas { transition: none; }
 }
-
-/* poster capture mode (?storycap=<scene>) — renders one act into a fixed 1200² frame */
-.story-stage[data-cap] { display: block !important; position: fixed !important; left: 0; top: 0; width: 1200px; height: 1200px !important; margin: 0 !important; z-index: 1000; background: var(--canvas); }
-.story-stage[data-cap]::after { display: none; }
-.story-stage[data-cap] .story-stage__poster { display: none; }
-.story-stage[data-cap] .story-stage__host canvas { opacity: 1 !important; transition: none; }

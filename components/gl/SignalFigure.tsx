@@ -61,6 +61,8 @@ export function SignalFigure({
     const rm = matchMedia('(prefers-reduced-motion: reduce)').matches || params.get('rm') === '1';
     const stillT = params.has('t') ? parseFloat(params.get('t')!) : null;
     const t0 = performance.now();
+    // hero only: the poster waits ~1.1 s (CSS) so a fast boot can open on an empty stage
+    const intro = framing === 'hero' && !rm && stillT === null && performance.now() < 1100;
     let disposed = false;
     let offScroll: (() => void) | undefined;
 
@@ -73,13 +75,17 @@ export function SignalFigure({
         canvas.setAttribute('aria-hidden', 'true');
         host.appendChild(canvas);
         const low = core.lowTier();
+        // decided at construction: only if the poster has not appeared yet
+        const glyphArrival = intro && performance.now() < 1150;
         const s = new SignalScene(canvas, host, {
           quality: low ? 'low' : 'high',
           dprCap: low ? 1.5 : 2,
           reducedMotion: rm,
           // arrival only if the canvas is ready almost at once; otherwise start on
           // the composed pose so it replaces the poster with no visible jump
-          startTime: stillT ?? (performance.now() - t0 < 900 && performance.now() < 2500 ? 0 : 1.6),
+          startTime: stillT ?? (glyphArrival || (performance.now() - t0 < 900 && performance.now() < 2500) ? 0 : 1.6),
+          // the glyph arrival only when the stage is still empty (poster not yet shown, see CSS)
+          boot: glyphArrival,
           framing,
           onState: ({ mode: m, playing: p }) => {
             setMode(m);

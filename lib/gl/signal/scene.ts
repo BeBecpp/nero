@@ -13,11 +13,16 @@ import { arcCentroid, buildSignalGeometry, type SignalQuality } from './geometry
 
 export type SignalMode = 'solid' | 'wire' | 'ascii';
 
+/** First-arrival timeline (seconds): glyphs assemble, then wipe into material. */
+const BOOT = { wipe: 1.05, end: 2.05 };
+
 export interface SignalOptions {
   quality?: SignalQuality;
   reducedMotion?: boolean;
   dprCap?: number;
   startTime?: number; // seconds; > 1.2 skips the arrival
+  /** First arrival: the arcs assemble as glyphs, then a wipe turns them into material. */
+  boot?: boolean;
   framing?: 'hero' | 'square';
   onState?: (s: { mode: SignalMode; playing: boolean }) => void;
   onLost?: () => void;
@@ -57,10 +62,14 @@ export class SignalScene {
   private tilt = new THREE.Vector2();
   private user = { yaw: 0, pitch: 0, vyaw: 0, vpitch: 0, targetYaw: 0, targetPitch: 0 };
   private dragging = false;
+  private last = { x: 0, y: 0 };
   private lastAsciiAt = 0;
   private cssW = 1;
   private cssH = 1;
   private lost = false;
+  private booting = false;
+  private revealing = false;
+  private orbitIn = false;
 
   constructor(private canvas: HTMLCanvasElement, private host: HTMLElement, private opts: SignalOptions = {}) {
     const quality = opts.quality ?? 'high';
@@ -73,6 +82,13 @@ export class SignalScene {
     const key = new THREE.DirectionalLight(0xfff4ea, 1.1);
     key.position.set(-3, 3.4, 3);
     this.scene.add(key);
+    // a low vermilion kicker from behind-right: a warm edge on the chrome, never a glow
+    const rim = new THREE.DirectionalLight(0xff6949, 0.55);
+    rim.position.set(3.2, -1.4, -2.6);
+    this.scene.add(rim);
+    const fill = new THREE.DirectionalLight(0xdfe6ff, 0.18);
+    fill.position.set(2.5, 1.5, 3.5);
+    this.scene.add(fill);
 
     // ---- materials (three slots + inlay)
     const bone = withSweep(new THREE.MeshPhysicalMaterial({ color: COLORS.bone, roughness: 0.42, clearcoat: 0.55, clearcoatRoughness: 0.28, sheen: 0.2, sheenRoughness: 0.6 }), this.sweep);
@@ -123,6 +139,8 @@ export class SignalScene {
     host.appendChild(this.ascii.canvas);
 
     this.time = opts.startTime ?? (opts.reducedMotion ? 2 : 0);
+    this.booting = !!opts.boot && !opts.reducedMotion && this.time < 0.2;
+    this.orbitIn = this.booting;
     this.bind();
     this.resize();
     this.applyModeVisuals();
@@ -274,18 +292,25 @@ export class SignalScene {
     if (Math.abs(tx - this.tilt.x) > 1e-4) settling = true;
 
     const sc = this.scroll;
-    this.root.rotation.set(-0.5 + this.tilt.x + u.pitch + sc * 0.35, 0.18 + this.tilt.y + u.yaw, 0.08);
+    // camera choreography on first arrival: a slow orbit-in that lands on the hero pose
+    const land = this.orbitIn ? ease.outCubic(clamp01(t / BOOT.end)) : 1;
+    this.root.rotation.set(-0.5 + this.tilt.x + u.pitch + sc * 0.35 + (1 - land) * 0.16, 0.18 + this.tilt.y + u.yaw - (1 - land) * 0.42, 0.08);
 
     // mode transition 300 ms
     if (this.modeT < 1) {
-      this.modeT = Math.min(1, this.modeT + dt / 0.3);
+      const wipe = this.mode === 'ascii' || this.modeFrom === 'ascii';
+      this.modeT = Math.min(1, this.modeT + dt / (wipe ? 0.62 : 0.3));
       settling = true;
+    }
+    if (this.booting) {
+      settling = true;
+      if (t > BOOT.end) this.booting = false;
     }
     this.applyModeVisuals();
 
     // chapter transition: pull back and open into line traces
     const baseZ = this.opts.framing === 'square' ? 4.75 : 4.55;
-    this.camera.position.set(0, 0, baseZ + ease.inOut(sc) * 1.5);
+    this.camera.position.set(0, 0, baseZ + ease.inOut(sc) * 1.5 + (1 - land) * 0.85);
     this.camera.lookAt(0, 0, 0);
     return settling;
   }
@@ -302,24 +327,37 @@ export class SignalScene {
     const wireVis = Math.max(1 - solid, 0);
     this.lineU.uWire.value = wireVis > 0.001 ? Math.min(1, wireVis * 1.2 + 0.25) : 0;
 
-    // ascii crossfade (CSS opacity on the two canvases)
+    // ascii <-> material: a diagonal wipe (CSS masks driven by --reveal), so glyphs
+    // read as turning into metal rather than fading over it
     const asciiFor = (m: SignalMode) => (m === 'ascii' ? 1 : 0);
-    const a = THREE.MathUtils.lerp(asciiFor(this.modeFrom), asciiFor(this.mode), k);
+    let a = THREE.MathUtils.lerp(asciiFor(this.modeFrom), asciiFor(this.mode), k);
+    if (this.booting && this.mode !== 'ascii') a = 1 - ease.inOut(clamp01((this.time - BOOT.wipe) / (BOOT.end - BOOT.wipe)));
     const intro = smooth(0.12, 0.5, this.time);
-    this.ascii.canvas.style.opacity = String(a * intro);
-    this.canvas.style.opacity = String((1 - a) * intro);
+    const revealing = a > 0.001 && a < 0.999;
+    if (revealing !== this.revealing) {
+      this.revealing = revealing;
+      this.host.classList.toggle('is-revealing', revealing);
+    }
+    if (revealing) {
+      this.host.style.setProperty('--reveal', (1 - a).toFixed(4));
+      this.ascii.canvas.style.opacity = String(this.booting ? intro : 1);
+      this.canvas.style.opacity = '1';
+    } else {
+      this.ascii.canvas.style.opacity = String(a * intro);
+      this.canvas.style.opacity = String((1 - a) * intro);
+    }
     this.host.style.setProperty('--signal-fade', String(1 - this.scroll * 0.55));
   }
 
   private draw(force: boolean, now = performance.now()) {
     if (this.lost) return;
-    const asciiOn = this.mode === 'ascii' || (this.modeFrom === 'ascii' && this.modeT < 1);
+    const asciiOn = this.booting || this.mode === 'ascii' || (this.modeFrom === 'ascii' && this.modeT < 1);
     const glOn = this.mode !== 'ascii' || this.modeT < 1;
     if (asciiOn && (force || now - this.lastAsciiAt > 33)) {
       // ascii samples the solid render of the same geometry
       const prevSolid = this.sweep.uSolid.value;
       const prevWire = this.lineU.uWire.value;
-      if (this.mode === 'ascii' || this.modeFrom === 'ascii') {
+      if (this.booting || this.mode === 'ascii' || this.modeFrom === 'ascii') {
         this.sweep.uSolid.value = Math.max(prevSolid, 1 - smooth(0.12, 0.9, this.scroll)) >= 1 ? 1.01 : prevSolid;
         this.lineU.uWire.value = 0;
       }
@@ -356,8 +394,11 @@ export class SignalScene {
   private onPointerMove = (e: PointerEvent) => {
     const r = this.host.getBoundingClientRect();
     if (this.dragging) {
-      const dx = e.movementX / r.width;
-      const dy = e.movementY / r.height;
+      // from coordinates, not movementX: iOS Safari reports 0 for touch pointers
+      const dx = (e.clientX - this.last.x) / r.width;
+      const dy = (e.clientY - this.last.y) / r.height;
+      this.last.x = e.clientX;
+      this.last.y = e.clientY;
       this.user.targetYaw += dx * 3.2;
       this.user.targetPitch = THREE.MathUtils.clamp(this.user.targetPitch + dy * 2.4, -1.1, 1.1);
       this.user.vyaw = dx * 0.6;
@@ -373,6 +414,8 @@ export class SignalScene {
   private onPointerDown = (e: PointerEvent) => {
     if (e.button !== 0) return;
     this.dragging = true;
+    this.last.x = e.clientX;
+    this.last.y = e.clientY;
     this.host.setPointerCapture(e.pointerId);
     this.host.classList.add('is-dragging');
     this.kick();

@@ -15,10 +15,28 @@
 .plate__media > img.is-figure { object-fit: contain; background: #fff; padding: 14px; width: 86%; height: auto; border-radius: 6px; }
 .plate__media > img.is-phone { width: auto; height: 86%; object-fit: contain; border-radius: 18px; border: 5px solid #1a1a1d; }
 .plate__media:hover > img { transform: scale(1.02); }
+/* one pass of light across the glass on hover */
+.plate__media::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.07) 50%, transparent 62%); transform: translateX(-100%); }
+.plate__media:hover::after, .plate__media:focus-visible::after { transform: translateX(100%); transition: transform 1100ms var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .plate__media::after { display: none; } }
 .plate__logo { width: auto !important; height: auto !important; max-width: 46%; max-height: 62%; object-fit: contain !important; }
 .plate__logo--light { background: #f4f2ee; padding: 18px; border-radius: var(--r-3); }
 .plate__type { font-family: var(--font-display); font-weight: 800; font-size: clamp(48px, 7vw, 112px); letter-spacing: -0.06em; color: var(--text); opacity: .92; }
 .plate__fig { position: absolute; left: 14px; bottom: 12px; color: var(--muted); background: rgba(11,11,13,.7); padding: 4px 8px; border-radius: 6px; }
+/* type plate: name bleeds off the bottom edge, the project's own architecture is the drawing */
+.tplate { position: absolute; inset: 0; display: block; }
+.tplate__name { position: absolute; left: 18px; bottom: 22px; font-family: var(--font-display); font-weight: 800; font-size: clamp(72px, 10.5vw, 176px); line-height: 0.8; letter-spacing: -0.065em; color: var(--text); white-space: nowrap; transition: transform 900ms var(--ease-out), color 400ms var(--ease-out); }
+.plate__media:hover .tplate__name, .plate__media:focus-visible .tplate__name { transform: translateY(-0.06em); }
+.tplate__stack { position: absolute; top: 46px; left: 20px; right: 46%; font-size: 10.5px; letter-spacing: .06em; color: var(--muted); line-height: 1.7; }
+.tplate__flow { position: absolute; top: 20px; right: 22px; margin: 0; padding: 0; list-style: none; display: grid; gap: 0; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--secondary); }
+.tplate__flow li { position: relative; padding: 0 0 12px 18px; white-space: nowrap; }
+.tplate__flow li::before { content: ''; position: absolute; left: 3px; top: 0.55em; width: 5px; height: 5px; border-radius: 50%; border: 1px solid var(--signal); }
+.tplate__flow li:not(:last-child)::after { content: ''; position: absolute; left: 5.5px; top: calc(0.55em + 7px); bottom: 2px; width: 1px; background: rgba(255,255,255,.18); }
+.tplate__flow li.is-planned { color: var(--muted); }
+.tplate__flow li.is-planned::before { border-style: dashed; }
+.tplate__flow b { color: var(--signal); font-weight: 500; margin-right: 4px; }
+.plate--type .plate__fig { top: 12px; bottom: auto; }
+.plate--type .plate__media { justify-items: start; }
 .plate__meta { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
 .plate--l .plate__media { grid-column: 1 / span 7; }
 .plate--l .plate__meta { grid-column: 9 / span 4; }
@@ -164,3 +182,9 @@
   .cs__diagram:has(.diagram--v) svg.diagram:not(.diagram--v) { display: none; }
   .cs__next { flex-direction: column; align-items: flex-start; }
 }
+
+/* case-study cover when nothing visual is published */
+.cs__hero--type .frame { position: relative; aspect-ratio: 21 / 8; border-radius: var(--r-3); border: 1px solid var(--divider); overflow: hidden; background: radial-gradient(circle at 1px 1px, rgba(255,255,255,.06) 1px, transparent 1.2px) 0 0 / 22px 22px, var(--deep); }
+.cs__hero--type .tplate__name { font-size: clamp(84px, 15vw, 240px); }
+.cs__hero--type .tplate__stack { top: 22px; }
+@media (max-width: 720px) { .cs__hero--type .frame { aspect-ratio: 4 / 3; } .tplate__flow { font-size: 9.5px; } }

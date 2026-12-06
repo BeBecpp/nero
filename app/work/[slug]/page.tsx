@@ -6,7 +6,9 @@ import '@/styles/work.css';
 import { Bug } from '@/components/Bug';
 import { HandNote } from '@/components/HandNote';
 import { ProjectMark } from '@/components/work/ProjectMark';
-import { Verify } from '@/components/work/Verify';
+import { TypePlate } from '@/components/work/TypePlate';
+import { Verify, VerifyKey } from '@/components/work/Verify';
+import { SHOW_REVIEW_NOTES } from '@/lib/review';
 import { getProject, projects } from '@/content/projects';
 import { published } from '@/content/proof/load';
 import { diagramPair } from '@/lib/svg';
@@ -61,7 +63,7 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           <dl className="cs__facts">
             <dt>Role</dt>
             <dd>
-              {p.role.text} <Verify status={p.role.status} />
+              {p.role.text} <Verify status={p.role.status} label={p.role.note} />
             </dd>
             {p.team && (
               <>
@@ -129,7 +131,17 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
             <span>{p.slug === 'zevqora' ? 'Concept · not product UI' : 'Drawn from the repository docs'}</span>
           </figcaption>
         </figure>
-      ) : null}
+      ) : (
+        <figure className="cs__hero cs__hero--type wrap reveal">
+          <div className="frame">
+            <TypePlate p={p} />
+          </div>
+          <figcaption className="mono cap">
+            <span>Fig. 1 — type plate</span>
+            <span>No visual published yet · architecture from the repository</span>
+          </figcaption>
+        </figure>
+      )}
 
       <div className="cs__body wrap">
         <section className="cs__sec cs__context reveal" aria-labelledby="cs-ctx">
@@ -242,7 +254,8 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
               </p>
             )}
           </div>
-          {p.ownerReview && p.ownerReview.length > 0 && (
+          <VerifyKey className="cs__vkey" />
+          {SHOW_REVIEW_NOTES && p.ownerReview && p.ownerReview.length > 0 && (
             <aside className="review" aria-label="Awaiting owner review">
               <HandNote text="to confirm" seed={p.slug.length * 7} size={0.9} />
               <ul className="mono">

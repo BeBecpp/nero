@@ -29,6 +29,17 @@
 .vrec__btn:hover .vrec__sheet, .vrec__btn:focus-visible .vrec__sheet { transform: rotate(0) translateY(-6px); box-shadow: 0 40px 60px -30px #000; }
 .vrec--plain .vrec__sheet { border: 1px dashed var(--divider); display: grid; place-items: center; background: repeating-linear-gradient(-45deg, transparent 0 10px, rgba(255,255,255,.025) 10px 11px); }
 .vrec__nosheet { color: var(--muted); text-align: center; line-height: 1.8; }
+/* logbook stub: what happened, written down; deliberately not certificate-shaped */
+.vrec--plain .vrec__sheet { display: block; place-items: initial; background: linear-gradient(180deg, var(--surface) 0%, var(--deep) 100%); border: 1px solid var(--divider); }
+.vstub { position: relative; display: flex; flex-direction: column; height: 100%; padding: 18px 18px 16px; text-align: left; }
+.vstub__top { display: flex; justify-content: space-between; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-bottom: 14px; border-bottom: 1px solid var(--divider); }
+.vstub__top span:first-child { color: var(--signal); }
+.vstub__event { margin-top: 18px; font-family: var(--font-display); font-weight: 800; font-size: clamp(22px, 2vw, 30px); line-height: 0.98; letter-spacing: -0.04em; color: var(--text); }
+.vstub__rows { margin-top: auto; display: grid; gap: 6px; font-size: 11px; letter-spacing: .04em; color: var(--secondary); padding-bottom: 14px; }
+.vstub__foot { position: relative; padding-top: 14px; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border-top: 1px dashed var(--divider); }
+.vstub__foot::before, .vstub__foot::after { content: ''; position: absolute; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--canvas); border: 1px solid var(--divider); }
+.vstub__foot::before { left: -26px; }
+.vstub__foot::after { right: -26px; }
 .vrec__meta { color: var(--muted); display: flex; align-items: center; gap: 8px; margin-top: 8px; }
 .vrec__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--signal); display: inline-block; }
 .vrec__title { font-size: 16.5px; line-height: 1.35; color: var(--text); font-weight: 500; }
@@ -39,7 +50,7 @@
 .vault__pending { color: var(--muted); padding: 40px 0 0; text-transform: none; letter-spacing: .02em; max-width: 70ch; }
 
 /* fullscreen viewer */
-.viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(8,8,10,.94); color: var(--text); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.viewer { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(8,8,10,.94); color: var(--text); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .viewer[open] { animation: viewer-in 260ms var(--ease-out); }
 @keyframes viewer-in { from { opacity: 0; } }
 .viewer::backdrop { background: rgba(0,0,0,.6); }
@@ -51,7 +62,7 @@
 .viewer__nav .ctl:disabled { opacity: .4; cursor: default; }
 .viewer__body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; padding-top: 20px; }
 .viewer__stage { min-height: 0; display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center; }
-.viewer__img { max-width: 100%; max-height: calc(100dvh - 160px); width: auto; height: auto; object-fit: contain; background: #fff; border-radius: 3px; }
+.viewer__img { max-width: 100%; max-height: calc(100vh - 160px); max-height: calc(100dvh - 160px); width: auto; height: auto; object-fit: contain; background: #fff; border-radius: 3px; }
 .viewer__pdf { width: 100%; flex: 1; min-height: 0; border-radius: 4px; background: #fff; }
 .viewer__pdf .mono { padding: 16px; color: #333; }
 .viewer__data { width: 100%; flex: 1; min-height: 0; overflow: auto; margin: 0; padding: 20px; background: var(--paper); color: var(--ink); border-radius: 4px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.55; }

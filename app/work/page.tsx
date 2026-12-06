@@ -5,7 +5,8 @@ import { Bug } from '@/components/Bug';
 import { HandNote } from '@/components/HandNote';
 import { Archive } from '@/components/work/Archive';
 import { ProjectMark } from '@/components/work/ProjectMark';
-import { Verify } from '@/components/work/Verify';
+import { TypePlate } from '@/components/work/TypePlate';
+import { Verify, VerifyKey } from '@/components/work/Verify';
 import { featured, projects, type Project } from '@/content/projects';
 
 export const metadata: Metadata = { title: 'Work', description: 'Featured projects and the full archive: AI systems, research, hardware prototypes and security tools — with evidence, credits and limits.' };
@@ -15,7 +16,7 @@ function Plate({ p, i }: { p: Project; i: number }) {
   const media = p.hero ?? (g && !g.phone ? g : undefined);
   const side = i % 2 === 0 ? 'l' : 'r';
   return (
-    <article className={`plate plate--${side} reveal`} aria-labelledby={`pl-${p.slug}`}>
+    <article className={`plate plate--${side} reveal${!media && !p.logo ? ' plate--type' : ''}`} aria-labelledby={`pl-${p.slug}`}>
       <Link href={`/work/${p.slug}`} className="plate__media" aria-label={`${p.name} case study`} style={p.accent ? ({ ['--pa' as string]: p.accent }) : undefined}>
         {media ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -24,16 +25,16 @@ function Plate({ p, i }: { p: Project; i: number }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={p.logo.src} alt={p.logo.alt} width={p.logo.width} height={p.logo.height} loading="lazy" className={`plate__logo plate__logo--${p.logo.tone ?? 'dark'}`} />
         ) : (
-          <span className="plate__type" aria-hidden="true">{p.name}</span>
+          <TypePlate p={p} />
         )}
-        <span className="mono plate__fig">Fig. W{String(i + 1).padStart(2, '0')} · {media ? media.kind ?? 'screenshot' : p.logo ? 'original mark' : 'no mark yet'}</span>
+        <span className="mono plate__fig">Fig. W{String(i + 1).padStart(2, '0')} · {media ? media.kind ?? 'screenshot' : p.logo ? 'original mark' : 'type plate · no visual published yet'}</span>
       </Link>
       <div className="plate__meta">
         <p className="mono plate__idx"><b>{String(i + 1).padStart(2, '0')}</b> {p.year} · {p.kind}{p.event ? ` · ${p.event}` : ''}</p>
         <h3 className="plate__title" id={`pl-${p.slug}`}><ProjectMark p={p} size="md" /></h3>
         <p className="plate__line">{p.line}</p>
         <p className="plate__body">{p.summary}</p>
-        <p className="plate__role"><span className="mono">Role</span> {p.role.text} <Verify status={p.role.status} /></p>
+        <p className="plate__role"><span className="mono">Role</span> {p.role.text} <Verify status={p.role.status} label={p.role.note} /></p>
         <Link className="link" href={`/work/${p.slug}`}>Case study →</Link>
       </div>
     </article>
@@ -63,6 +64,7 @@ export default function WorkPage() {
           <Bug pose="typing" width={80} className="archive-sec__bug" />
         </div>
         <Archive rows={rows} domains={domains} />
+        <VerifyKey className="archive-sec__key" />
       </section>
     </>
   );

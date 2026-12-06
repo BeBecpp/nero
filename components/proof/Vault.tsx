@@ -172,10 +172,17 @@ export function Vault({ records, labels, pending, projectNames }: { records: Pro
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={t.src} alt="" width={t.w} height={t.h} loading="lazy" decoding="async" />
                         ) : (
-                          <span className="vrec__nosheet mono">
-                            {rec.type === 'participation' ? 'participation' : 'record'}
-                            <br />
-                            no document yet
+                          <span className="vstub">
+                            <span className="vstub__top mono">
+                              <span>Logbook</span>
+                              <span>{fmtDate(rec.date)}</span>
+                            </span>
+                            <span className="vstub__event">{rec.title.split(' — ')[0]}</span>
+                            <span className="vstub__rows mono">
+                              <span>{rec.title.includes(' — ') ? rec.title.split(' — ').slice(1).join(' — ') : labels.category[rec.category]}</span>
+                              <span>{rec.scope === 'team' ? `Team${rec.team ? ` · ${rec.team}` : ''}` : 'Solo'}</span>
+                            </span>
+                            <span className="vstub__foot mono">No certificate on file</span>
                           </span>
                         )}
                       </span>

@@ -4,6 +4,7 @@ import '@/styles/lab.css';
 import { Bug } from '@/components/Bug';
 import { HandNote } from '@/components/HandNote';
 import { lab } from '@/content/lab';
+import { tree } from '@/lib/source';
 
 export const metadata: Metadata = {
   title: 'Lab',
@@ -85,7 +86,7 @@ export default function LabIndex() {
           <p className="mono hole-floor__k">Depth 0{lab.length + 1}</p>
           <p className="hole-floor__t">Bottom of the hole. For now.</p>
           <p className="body">
-            All of it is open source. Read the code, break it, send a better version. <a className="link link--sm ext" href="https://github.com/BeBecpp/nero/tree/main/lib/lab">lib/lab on GitHub</a>
+            All of it is open source. Read the code, break it, send a better version. <a className="link link--sm ext" href={tree('lib/lab')}>lib/lab on GitHub</a>
           </p>
         </div>
         <Bug pose="asleep" width={120} className="hole-floor__bug" />
