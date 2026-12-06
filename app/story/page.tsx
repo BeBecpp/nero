@@ -5,11 +5,13 @@ import { HandNote } from '@/components/HandNote';
 import { StoryStage, type StageChapter } from '@/components/story/StoryStage';
 import { chapters } from '@/content/story';
 import '@/styles/story.css';
+import { pageMeta } from '@/lib/meta';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Story',
   description: 'Becoming Nero — six chapters on robotics, security, teams, research, founding ZEVQORA and building with other people. In my own words.',
-};
+  path: '/story',
+});
 
 const stageChapters: StageChapter[] = chapters.map((c) => ({ id: c.id, scene: c.scene, layout: c.layout, label: c.sceneLabel }));
 

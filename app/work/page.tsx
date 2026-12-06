@@ -8,8 +8,9 @@ import { ProjectMark } from '@/components/work/ProjectMark';
 import { TypePlate } from '@/components/work/TypePlate';
 import { Verify, VerifyKey } from '@/components/work/Verify';
 import { featured, projects, type Project } from '@/content/projects';
+import { pageMeta } from '@/lib/meta';
 
-export const metadata: Metadata = { title: 'Work', description: 'Featured projects and the full archive: AI systems, research, hardware prototypes and security tools — with evidence, credits and limits.' };
+export const metadata: Metadata = pageMeta({ title: 'Work', description: 'Featured projects and the full archive: AI systems, research, hardware prototypes and security tools — with evidence, credits and limits.', path: '/work' });
 
 function Plate({ p, i }: { p: Project; i: number }) {
   const g = p.gallery?.[0];

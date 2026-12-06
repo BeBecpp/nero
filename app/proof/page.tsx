@@ -6,11 +6,13 @@ import { Vault } from '@/components/proof/Vault';
 import { projects } from '@/content/projects';
 import { pendingCount, published } from '@/content/proof/load';
 import { categoryLabel, evidenceLabel, typeLabel } from '@/content/proof/schema';
+import { pageMeta } from '@/lib/meta';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Proof',
   description: 'THE VAULT — certificates, competition records, research artifacts and submissions, each with its issuer, date, scope and evidence status.',
-};
+  path: '/proof',
+});
 
 export default function ProofPage() {
   const records = published();

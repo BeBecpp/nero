@@ -5,8 +5,9 @@ import { Bug } from '@/components/Bug';
 import { HandNote } from '@/components/HandNote';
 import { Verify, VerifyKey } from '@/components/work/Verify';
 import { roles } from '@/content/experience';
+import { pageMeta } from '@/lib/meta';
 
-export const metadata: Metadata = { title: 'Experience', description: 'Roles, teams and organisations: founder journey, hackathon teams, research and community — each title marked with its source.' };
+export const metadata: Metadata = pageMeta({ title: 'Experience', description: 'Roles, teams and organisations: founder journey, hackathon teams, research and community — each title marked with its source.', path: '/experience' });
 
 const KIND: Record<string, string> = { founder: 'Founder', community: 'Community', event: 'Event team', team: 'Team', research: 'Research' };
 

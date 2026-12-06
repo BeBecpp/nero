@@ -7,8 +7,9 @@ import { HandNote } from '@/components/HandNote';
 import { getProject } from '@/content/projects';
 import { loadAll } from '@/content/proof/load';
 import { arena, principles } from '@/content/security';
+import { pageMeta } from '@/lib/meta';
 
-export const metadata: Metadata = { title: 'Security', description: 'Authorized security work: a self-hosted attack–defense CTF arena, a Splunk triage agent, competition records awaiting official sources, and writeups.' };
+export const metadata: Metadata = pageMeta({ title: 'Security', description: 'Authorized security work: a self-hosted attack–defense CTF arena, a Splunk triage agent, competition records awaiting official sources, and writeups.', path: '/security' });
 
 export default function SecurityPage() {
   const bp = getProject('breachpilot')!;

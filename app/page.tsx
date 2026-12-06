@@ -10,6 +10,10 @@ import { evidenceLabel, typeLabel } from '@/content/proof/schema';
 import { lab } from '@/content/lab';
 import { chapters } from '@/content/story';
 import { diagram } from '@/lib/svg';
+import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/meta';
+
+export const metadata: Metadata = pageMeta({ path: '/' });
 
 
 export default function Home() {

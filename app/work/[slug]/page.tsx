@@ -12,6 +12,7 @@ import { SHOW_REVIEW_NOTES } from '@/lib/review';
 import { getProject, projects } from '@/content/projects';
 import { published } from '@/content/proof/load';
 import { diagramPair } from '@/lib/svg';
+import { pageMeta } from '@/lib/meta';
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -20,7 +21,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = getProject((await params).slug);
   if (!p) return {};
-  return { title: p.name, description: `${p.line} ${p.summary}`.slice(0, 300) };
+  return pageMeta({ title: p.name, description: `${p.line} ${p.summary}`.slice(0, 300), path: `/work/${p.slug}` });
 }
 
 export default async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
