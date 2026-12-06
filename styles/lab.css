@@ -89,7 +89,13 @@
 .xp-wrap { position: relative; scroll-margin-top: 84px; }
 .xp { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--gutter); align-items: start; }
 .xp-stage { position: relative; border-radius: var(--r-3); border: 1px solid var(--divider); background: var(--deep); overflow: hidden; }
-.xp-stage__host { position: relative; aspect-ratio: 4 / 3; max-height: min(78svh, 820px); width: 100%; overflow: hidden; touch-action: none; cursor: grab; outline-offset: -3px; }
+.xp-stage__host { position: relative; aspect-ratio: 4 / 3; max-height: min(78vh, 820px); max-height: min(78svh, 820px); width: 100%; overflow: hidden; touch-action: none; cursor: grab; outline-offset: -3px; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
+/* Phones: vertical swipes keep scrolling the page; sideways drags and pinches go to the experiment.
+   (A drag the browser turns into a scroll ends cleanly via pointercancel.) The geometry board keeps
+   full 2D dragging because moving points is the whole point. */
+@media (pointer: coarse) {
+  .xp-stage[data-state='live'] .xp-stage__host:not(.geo-host) { touch-action: pan-y; }
+}
 .xp-stage__host.is-dragging { cursor: grabbing; }
 .xp-stage[data-state='poster'] .xp-stage__host, .xp-stage[data-state='fallback'] .xp-stage__host { cursor: default; touch-action: pan-y; }
 .xp-stage__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 500ms var(--ease-out); }
@@ -99,6 +105,9 @@
 .xp-gl--hidden { visibility: hidden; width: 1px; height: 1px; }
 .xp-ascii { pointer-events: none; }
 .xp-hud { position: absolute; left: 14px; right: 14px; top: 12px; display: flex; justify-content: space-between; gap: 12px; color: var(--muted); pointer-events: none; text-transform: none; letter-spacing: 0.04em; font-size: 11px; }
+.xp-hud { flex-wrap: wrap; row-gap: 4px; }
+.xp-hud__perf { flex-basis: 100%; text-align: right; font-variant-numeric: tabular-nums; opacity: 0.85; }
+.xp-hud__perf[data-mode='moving'] { color: var(--signal); }
 .xp-stage--geo .xp-hud, .xp-stage--svg .xp-hud { position: static; padding: 10px 14px; border-top: 1px solid var(--divider); }
 
 /* controls panel (glass) */

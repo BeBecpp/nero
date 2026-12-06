@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { FrameLoop, createRenderer } from '../gl/core';
 import { rng } from './env';
 import { SYSTEMS, defaults, integrate, type SystemId } from './attractors';
+import { bindDrag } from './drag';
 
 export type AttractorParams = {
   system: SystemId;
@@ -82,6 +83,8 @@ export class AttractorEngine {
   private el = 0.28;
   private dist = 4.6;
   private dragging = false;
+  private zoomK = 1;
+  private unbind: () => void = () => {};
   private escaped: number[] = [];
   private rand = rng(1);
   private clearNext = true;
@@ -96,7 +99,11 @@ export class AttractorEngine {
     host.appendChild(canvas);
     this.renderer = createRenderer(canvas, { dprCap: 1.5, antialias: false });
     this.renderer.autoClear = false;
-    this.rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: false });
+    // Half-float trails fade smoothly; older mobile GPUs (some iOS Safari versions) cannot render
+    // to half float, so fall back to 8-bit, where very faint trails may linger slightly longer.
+    const ext = this.renderer.extensions;
+    const half = ext.has('EXT_color_buffer_half_float') || ext.has('EXT_color_buffer_float');
+    this.rt = new THREE.WebGLRenderTarget(4, 4, { type: half ? THREE.HalfFloatType : THREE.UnsignedByteType, depthBuffer: false });
 
     this.mat = new THREE.ShaderMaterial({
       vertexShader: pointsVS,
@@ -243,24 +250,27 @@ export class AttractorEngine {
   }
 
   private bind() {
-    this.host.addEventListener('pointerdown', this.onDown);
-    window.addEventListener('pointermove', this.onMove);
-    window.addEventListener('pointerup', this.onUp);
+    this.unbind = bindDrag(this.host, {
+      onStart: () => {
+        this.dragging = true;
+        this.host.classList.add('is-dragging');
+      },
+      onDrag: (dx, dy, r) => this.orbit((-dx / r.width) * 4, (dy / r.height) * 2.5),
+      onPinch: (k) => this.zoom(k),
+      onEnd: () => {
+        this.dragging = false;
+        this.host.classList.remove('is-dragging');
+      },
+    });
   }
-  private onDown = (e: PointerEvent) => {
-    if (e.button !== 0) return;
-    this.dragging = true;
-    this.host.classList.add('is-dragging');
-  };
-  private onMove = (e: PointerEvent) => {
-    if (!this.dragging) return;
-    const r = this.host.getBoundingClientRect();
-    this.orbit((-e.movementX / r.width) * 4, (e.movementY / r.height) * 2.5);
-  };
-  private onUp = () => {
-    this.dragging = false;
-    this.host.classList.remove('is-dragging');
-  };
+
+  /** k > 1 moves the camera closer. */
+  zoom(k: number) {
+    this.zoomK = THREE.MathUtils.clamp(this.zoomK * k, 0.6, 2.4);
+    this.clearNext = true;
+    this.needs = true;
+    this.loop.kick();
+  }
 
   private tick = (dt: number) => {
     const s = this.sys;
@@ -273,7 +283,8 @@ export class AttractorEngine {
     if (!this.needs) return false;
     this.needs = false;
 
-    this.camera.position.set(Math.sin(this.az) * Math.cos(this.el) * this.dist, Math.sin(this.el) * this.dist, Math.cos(this.az) * Math.cos(this.el) * this.dist);
+    const d = this.dist / this.zoomK;
+    this.camera.position.set(Math.sin(this.az) * Math.cos(this.el) * d, Math.sin(this.el) * d, Math.cos(this.az) * Math.cos(this.el) * d);
     this.camera.lookAt(0, 0, 0);
 
     const r = this.renderer;
@@ -325,9 +336,7 @@ export class AttractorEngine {
   dispose() {
     this.loop.dispose();
     this.ro.disconnect();
-    this.host.removeEventListener('pointerdown', this.onDown);
-    window.removeEventListener('pointermove', this.onMove);
-    window.removeEventListener('pointerup', this.onUp);
+    this.unbind();
     this.geo.dispose();
     this.mat.dispose();
     this.fadeMat.dispose();

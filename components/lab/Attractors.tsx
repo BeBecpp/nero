@@ -76,6 +76,8 @@ export default function Attractors({ poster }: { poster: Poster }) {
     else if (e.key === 'ArrowRight') eng.current?.orbit(0.1, 0);
     else if (e.key === 'ArrowUp') eng.current?.orbit(0, -0.08);
     else if (e.key === 'ArrowDown') eng.current?.orbit(0, 0.08);
+    else if (e.key === '+' || e.key === '=') eng.current?.zoom(1.08);
+    else if (e.key === '-' || e.key === '_') eng.current?.zoom(1 / 1.08);
     else if (e.key === ' ') apply({ playing: !p.playing });
     else if (e.key.toLowerCase() === 'r') reseed();
     else return;
@@ -91,7 +93,7 @@ export default function Attractors({ poster }: { poster: Poster }) {
         ref={host}
         poster={poster}
         state={state}
-        label={`Strange attractors: ${sys.name} system as a particle cloud. Drag or arrow keys to orbit, space pauses, R re-seeds.`}
+        label={`Strange attractors: ${sys.name} system as a particle cloud. Drag or arrow keys to orbit, pinch or plus and minus to zoom, space pauses, R re-seeds.`}
         onKeyDown={onKey}
         overlay={
           <div className="xp-hud mono" aria-hidden="true">
