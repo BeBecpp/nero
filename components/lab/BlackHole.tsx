@@ -1,10 +1,17 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { BlackHoleEngine, BlackHoleParams, Quality } from '@/lib/lab/blackhole-engine';
+import type { BlackHoleEngine, BlackHoleParams, Quality, RenderStats } from '@/lib/lab/blackhole-engine';
 import { useLabEnv } from '@/lib/lab/env';
 import { Btn, Panel, Row, Seg, Slider, Toggle } from './controls';
 import { Stage, type Poster, type StageState } from './Stage';
+
+const MODE: Record<RenderStats['mode'], string> = {
+  adaptive: 'adaptive',
+  moving: 'coarse while moving',
+  refined: 'refined',
+  still: 'still',
+};
 
 export default function BlackHole({ poster }: { poster: Poster }) {
   const env = useLabEnv();
@@ -12,6 +19,7 @@ export default function BlackHole({ poster }: { poster: Poster }) {
   const eng = useRef<BlackHoleEngine | null>(null);
   const live = useRef(false);
   const [state, setState] = useState<StageState>('poster');
+  const [stats, setStats] = useState<RenderStats | null>(null);
   const [p, setP] = useState<BlackHoleParams>({ inclination: 82, rs: 1.2, disk: true, sky: 'stars', quality: 'normal', playing: true });
 
   useEffect(() => {
@@ -34,6 +42,7 @@ export default function BlackHole({ poster }: { poster: Poster }) {
           }
         };
         e.onInclination = (deg) => setP((prev) => ({ ...prev, inclination: Math.round(deg) }));
+        e.onStats = setStats;
         eng.current = e;
         e.renderNow();
       })
@@ -57,7 +66,9 @@ export default function BlackHole({ poster }: { poster: Poster }) {
     else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
       const inc = Math.max(5, Math.min(89, p.inclination + (e.key === 'ArrowUp' ? -3 : 3)));
       apply({ inclination: inc });
-    } else if (e.key === ' ') apply({ playing: !p.playing });
+    } else if (e.key === '+' || e.key === '=') eng.current?.zoom(1.08);
+    else if (e.key === '-' || e.key === '_') eng.current?.zoom(1 / 1.08);
+    else if (e.key === ' ') apply({ playing: !p.playing });
     else return;
     e.preventDefault();
   };
@@ -79,6 +90,11 @@ export default function BlackHole({ poster }: { poster: Poster }) {
               i = {p.inclination}° · rₛ = {p.rs.toFixed(2)}
             </span>
             <span>ISCO 3rₛ = {rin.toFixed(2)}</span>
+            {stats && (
+              <span className="xp-hud__perf" data-mode={stats.mode}>
+                {MODE[stats.mode]} · {Math.round(stats.scale * 100)}% res · {stats.steps} steps
+              </span>
+            )}
           </div>
         }
       />
@@ -116,6 +132,7 @@ export default function BlackHole({ poster }: { poster: Poster }) {
           ]}
         />
         <p className="xp-panel__note">Turn the disk off and the sky to Grid to see how straight lines bend into rings near the photon sphere.</p>
+        <p className="xp-panel__note">Resolution adapts to hold the frame rate (top right). Paused and still, it redraws once at full quality.</p>
       </Panel>
     </div>
   );
