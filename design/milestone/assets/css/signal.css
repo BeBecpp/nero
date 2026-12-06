@@ -1,0 +1,116 @@
+/* THE SIGNAL figure: poster first, canvas when capable. */
+.signal {
+  position: relative;
+  margin: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 0;
+}
+.signal__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-4);
+  color: var(--secondary);
+  pointer-events: none;
+}
+.signal__stage {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y; /* vertical page scroll always wins on touch */
+  cursor: grab;
+  outline-offset: -2px;
+  border-radius: var(--r-3);
+  opacity: var(--signal-fade, 1);
+}
+.signal__stage.is-dragging { cursor: grabbing; }
+.signal__poster,
+.signal-canvas,
+.signal-ascii {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.signal__poster {
+  object-fit: contain;
+  transition: opacity 400ms var(--ease-out);
+}
+.signal-canvas,
+.signal-ascii { transition: opacity 0ms; }
+.signal-ascii { pointer-events: none; }
+.signal[data-state='live'] .signal__poster { opacity: 0; }
+.signal[data-state='fallback'] .signal__controls [data-mode],
+.signal[data-state='fallback'] .signal__controls [data-play],
+.signal[data-state='fallback'] .signal__controls [data-reset] { display: none; }
+.signal__fallback-note { display: none; }
+.signal[data-state='fallback'] .signal__fallback-note { display: inline; }
+
+/* registration marks */
+.signal__stage::before,
+.signal__stage::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--divider);
+  z-index: 2;
+  pointer-events: none;
+}
+.signal__stage::before { top: 12px; left: 12px; border-right: 0; border-bottom: 0; }
+.signal__stage::after { bottom: 12px; right: 12px; border-left: 0; border-top: 0; }
+
+.signal__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--glass-rim);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .seg, .ctl { background: var(--surface-2); }
+}
+.seg button,
+.ctl {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--secondary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background var(--t-ui) var(--ease-out), color var(--t-ui) var(--ease-out);
+}
+.seg button:hover,
+.ctl:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+.seg button[aria-pressed='true'] { background: var(--text); color: #0b0b0d; }
+.seg button:active,
+.ctl:active { transform: translateY(1px); }
+.ctl {
+  border: 1px solid var(--glass-rim);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.ctl svg { width: 12px; height: 12px; }
+.signal__hint { margin-left: auto; color: var(--muted); }
+
+@media (pointer: coarse) {
+  .seg button, .ctl { min-height: 44px; }
+}

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -18 276 276" role="img" aria-label="BUG, asleep: the dog curled up with its head on its paws, eyes shut, three small z’s drifting up.">
+  <defs>
+  <filter id="ink-asleep-s" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter></defs>
+  <g filter="url(#ink-asleep-s)" stroke="#F1EEE7" stroke-width="22" stroke-linejoin="round" fill="#F1EEE7">
+      <g fill="#F1EEE7" stroke="#F1EEE7" stroke-width="22" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M30 206 Q14 160 60 150 Q118 138 176 160 Q214 176 210 206Z"/>
+        <path d="M196 196 Q228 192 224 172 Q216 182 200 182" />
+      </g>
+      <g transform="translate(-4 74) scale(.72) rotate(-8 120 120)"><g fill="#F1EEE7" stroke="#F1EEE7" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"><path d="M88 50 Q60 40 38 70 Q24 96 40 122 Q52 130 62 112 Q78 90 88 50Z"/><path d="M144 41 Q148 11 176 21 Q195 40 178 75Z"/><path d="M61 82 Q61 48 97 39 Q113 30 138 38 Q166 37 177 72 L185 104 Q190 137 158 152 Q122 169 83 149 Q53 133 55 104Z"/>
+  <path d="M78 147 Q109 158 156 147 L138 181Z" fill="#F1EEE7"/>
+  <path d="M87 148 Q65 132 60 149 Q63 160 86 158 M87 155 Q65 167 73 176 Q89 175 96 161" fill="#F1EEE7"/></g>
+  <path d="M104 40 L109 27 L115 38 L122 25 L127 39" fill="#F1EEE7" stroke="#F1EEE7" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M183 111 L193 116 L184 122 L191 130 L180 131" fill="#F1EEE7" stroke="#F1EEE7" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M58 118 L48 124 L58 128 L52 137 L63 135" fill="#F1EEE7" stroke="#F1EEE7" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
+    <g stroke="#F1EEE7" stroke-width="22" stroke-linecap="round" fill="#F1EEE7"><path d="M86 108 q8 6 16 0"/><path d="M140 106 q8 6 16 0"/><path d="M121 126 q9 4 17 -1"/></g>
+    <g fill="#F1EEE7"><path d="M121 112 Q130 107 139 112 Q139 119 130 120 Q122 118 121 112Z"/></g></g>
+      <g fill="#F1EEE7" stroke="#F1EEE7" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"><path d="M58 204 q10 -12 30 -6 q4 8 -6 10Z"/><path d="M96 206 q12 -12 32 -5 q3 8 -8 9Z"/></g>
+      <g fill="#F1EEE7" stroke="#F1EEE7" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M150 112 h12 l-12 13 h12"/><path d="M172 88 h15 l-15 16 h15"/><path d="M198 58 h18 l-18 20 h18"/>
+      </g>
+      <path d="M26 214 Q120 219 214 212" stroke="#F1EEE7" stroke-width="22" stroke-linecap="round"  fill="#F1EEE7"/></g>
+  <g filter="url(#ink-asleep-s)">
+      <g fill="#EDE9E2" stroke="#111113" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M30 206 Q14 160 60 150 Q118 138 176 160 Q214 176 210 206Z"/>
+        <path d="M196 196 Q228 192 224 172 Q216 182 200 182" />
+      </g>
+      <g transform="translate(-4 74) scale(.72) rotate(-8 120 120)"><g fill="#EDE9E2" stroke="#111113" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M88 50 Q60 40 38 70 Q24 96 40 122 Q52 130 62 112 Q78 90 88 50Z"/><path d="M144 41 Q148 11 176 21 Q195 40 178 75Z"/><path d="M61 82 Q61 48 97 39 Q113 30 138 38 Q166 37 177 72 L185 104 Q190 137 158 152 Q122 169 83 149 Q53 133 55 104Z"/>
+  <path d="M78 147 Q109 158 156 147 L138 181Z" fill="#FF6949"/>
+  <path d="M87 148 Q65 132 60 149 Q63 160 86 158 M87 155 Q65 167 73 176 Q89 175 96 161" fill="#FF6949"/></g>
+  <path d="M104 40 L109 27 L115 38 L122 25 L127 39" fill="#EDE9E2" stroke="#111113" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M183 111 L193 116 L184 122 L191 130 L180 131" fill="#EDE9E2" stroke="#111113" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M58 118 L48 124 L58 128 L52 137 L63 135" fill="#EDE9E2" stroke="#111113" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <g stroke="#111113" stroke-width="5" stroke-linecap="round" fill="none"><path d="M86 108 q8 6 16 0"/><path d="M140 106 q8 6 16 0"/><path d="M121 126 q9 4 17 -1"/></g>
+    <g fill="#111113"><path d="M121 112 Q130 107 139 112 Q139 119 130 120 Q122 118 121 112Z"/></g></g>
+      <g fill="#EDE9E2" stroke="#111113" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M58 204 q10 -12 30 -6 q4 8 -6 10Z"/><path d="M96 206 q12 -12 32 -5 q3 8 -8 9Z"/></g>
+      <g fill="none" stroke="#111113" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M150 112 h12 l-12 13 h12"/><path d="M172 88 h15 l-15 16 h15"/><path d="M198 58 h18 l-18 20 h18"/>
+      </g>
+      <path d="M26 214 Q120 219 214 212" stroke="#F1EEE7" stroke-width="3" stroke-linecap="round" opacity=".45" fill="none"/></g>
+</svg>

@@ -1,49 +1,53 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
+import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
-import './globals.css';
-import { BootTerminal } from '@/components/BootTerminal';
-import { Footer } from '@/components/Footer';
-import { Nav } from '@/components/Nav';
+import '@/styles/tokens.css';
+import '@/styles/site.css';
+import { Footer } from '@/components/site/Footer';
+import { Nav } from '@/components/site/Nav';
+import { RevealObserver } from '@/components/site/RevealObserver';
+import { Terminal } from '@/components/site/Terminal';
+import { site } from '@/content/site';
+
+const display = localFont({ src: './fonts/bricolage-grotesque-latin-standard.woff2', variable: '--f-display', weight: '200 800', display: 'swap', preload: true });
+const body = localFont({ src: './fonts/geist-variable.woff2', variable: '--f-body', weight: '100 900', display: 'swap', preload: true });
+const mono = localFont({
+  src: [
+    { path: './fonts/ibm-plex-mono-400.woff2', weight: '400' },
+    { path: './fonts/ibm-plex-mono-500.woff2', weight: '500' },
+  ],
+  variable: '--f-mono',
+  display: 'swap',
+  preload: false,
+});
+const mongolian = localFont({ src: './fonts/noto-sans-mongolian-400.woff2', variable: '--f-mn', weight: '400', display: 'swap', preload: false });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://nero-azure.vercel.app'),
-  title: {
-    default: 'Nero_404 — Founder Portfolio',
-    template: '%s — Nero_404',
-  },
-  description:
-    'Founder portfolio of Bayarbayasgalan Enkhtulga / BeBe / Nero_404, a high-school builder from Mongolia working across AI products, defensive security, robotics, computer vision, and software systems.',
-  keywords: [
-    'Nero_404',
-    'BeBecpp',
-    'Bayarbayasgalan Enkhtulga',
-    'Mongolia founder',
-    'AI builder',
-    'cybersecurity',
-    'robotics',
-    'portfolio',
-  ],
-  openGraph: {
-    title: 'Nero_404 — Founder Portfolio',
-    description: 'AI products, defensive security, robotics, achievements, and a curated project archive from Mongolia.',
-    type: 'website',
-    url: 'https://nero-azure.vercel.app',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Nero_404 — Founder Portfolio',
-    description: 'Projects, achievements, skills, and founder journey by Bayarbayasgalan Enkhtulga.',
-  },
+  metadataBase: new URL(site.url),
+  title: { default: site.title, template: '%s — Nero' },
+  description: site.description,
+  openGraph: { title: site.title, description: site.description, type: 'website', url: site.url, siteName: 'Nero' },
+  twitter: { card: 'summary_large_image', title: site.title, description: site.description },
+  icons: { icon: '/brand/nero-mark.svg' },
 };
+
+export const viewport: Viewport = { themeColor: '#0b0b0d', colorScheme: 'dark' };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable} ${mongolian.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body>
-        <BootTerminal />
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
         <Nav />
-        <main>{children}</main>
+        <main id="main">{children}</main>
         <Footer />
+        <Terminal />
+        <RevealObserver />
       </body>
     </html>
   );

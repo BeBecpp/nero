@@ -1,0 +1,21 @@
+{
+  "id": "glyphproof-paper",
+  "title": "GlyphProof-MN: Proof-Carrying Contextual Equivalence for Unicode Mongolian Shaping",
+  "type": "research",
+  "category": "research",
+  "issuer": "Nero (@BeBecpp) — preprint",
+  "date": "2026-08-11",
+  "scope": "individual",
+  "description": "Six-page paper describing GP-Core, proof-carrying finite-context checking and an exhaustive HarfBuzz renderer experiment (1,400 candidates × 4 contexts = 5,600 shaping runs).",
+  "outcome": "Preprint · not peer-reviewed",
+  "evidence": "source-verified",
+  "source": { "label": "paper/GlyphProof-MN.pdf in the repository", "url": "https://github.com/BeBecpp/GlyphProof-mn/blob/main/paper/GlyphProof-MN.pdf" },
+  "media": [
+    { "kind": "pdf", "src": "/proof/glyphproof-paper/GlyphProof-MN.pdf", "thumb": "/proof/glyphproof-paper/thumb.webp", "thumbWidth": 600, "thumbHeight": 776, "pages": 6, "alt": "First page of the GlyphProof-MN paper: title, author line Nero (@BeBecpp), 11 August 2026, and abstract." }
+  ],
+  "projects": ["glyphproof-mn"],
+  "publish": true,
+  "featured": true,
+  "order": 0,
+  "rightsReviewed": true
+}

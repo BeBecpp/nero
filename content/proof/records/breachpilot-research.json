@@ -1,0 +1,20 @@
+{
+  "id": "breachpilot-research",
+  "title": "BreachPilot — Splunk Agentic Ops Hackathon submission",
+  "type": "submission",
+  "category": "security",
+  "issuer": "Splunk Agentic Ops Hackathon (Security track)",
+  "date": "2026-06-14",
+  "scope": "individual",
+  "description": "Research document submitted with BreachPilot: problem framing, architecture, demo methodology and evaluation strategy for an MCP-structured Splunk triage agent.",
+  "outcome": "Submitted · no result stated",
+  "evidence": "owner-reported",
+  "source": { "label": "BreachPilot repository", "url": "https://github.com/BeBecpp/BreachPilot" },
+  "media": [
+    { "kind": "pdf", "src": "/proof/breachpilot-research/BreachPilot_Research_Document.pdf", "thumb": "/proof/breachpilot-research/thumb.webp", "thumbWidth": 600, "thumbHeight": 776, "pages": 7, "alt": "First page of the BreachPilot research document: project, track, target bonus prize, demo and repository links." }
+  ],
+  "projects": ["breachpilot"],
+  "publish": true,
+  "order": 0,
+  "rightsReviewed": true
+}

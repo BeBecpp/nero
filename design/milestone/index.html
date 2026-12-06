@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Milestone 01 — NERO / AFTER HOURS</title>
+<meta name="robots" content="noindex" />
+<link rel="icon" href="assets/brand/nero-mark.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/css/tokens.css" />
+<link rel="stylesheet" href="assets/css/home.css" />
+<link rel="stylesheet" href="assets/css/sheets.css" />
+<link rel="stylesheet" href="assets/css/board.css" />
+</head>
+<body class="sheet board">
+<header class="sheet__top mono"><span>NERO / AFTER HOURS</span><span>Design milestone 01 · visual direction</span><span class="bd-status"><i></i>Waiting on your approval</span></header>
+
+<main class="wrap">
+  <section class="bd-hero">
+    <p class="mono bd-kicker">Gate 1 · 2026-12-05</p>
+    <h1 class="bd-title">The direction, before the build.</h1>
+    <div class="bd-intro">
+      <p>This board is everything I’d want to agree on before a single production page gets written: the homepage at 1440 and 390, the identity, every navigation and component state, THE SIGNAL running for real in a browser, and the motion it lives by.</p>
+      <p>Nothing here touches the Next.js app. It is a separate, static workspace in <code>design/</code>: real HTML and CSS, the real three.js object, the real project assets. Once you approve the direction (or redirect it), it gets ported into the site properly.</p>
+    </div>
+    <nav class="bd-links" aria-label="Milestone pages">
+      <a href="home.html"><b>Homepage</b><span class="mono">live · desktop + mobile</span></a>
+      <a href="signal.html"><b>THE SIGNAL</b><span class="mono">playable 3D test</span></a>
+      <a href="brand.html"><b>Identity system</b><span class="mono">sheet 001</span></a>
+      <a href="states.html"><b>States</b><span class="mono">sheet 002 · nav, actions, form, fallbacks</span></a>
+    </nav>
+  </section>
+
+  <!-- 01 desktop -->
+  <section class="sh-sec" id="desktop">
+    <h2 class="sh-h"><span class="mono">01</span>Desktop · 1440 <small class="mono">hero + first work section</small></h2>
+    <a class="bd-frame" href="home.html"><img src="assets/img/review/home-desktop-1440.webp" width="1600" height="1000" alt="Homepage at 1440 by 900: the NERO nav, the headline Build. Break. Repeat. with Repeat in vermilion, a handwritten note 'in that order. mostly.', and THE SIGNAL sculpture on the right with its mode controls." /></a>
+    <div class="bd-cols">
+      <div>
+        <h3 class="bd-h3">What the first frame has to do</h3>
+        <p>Say who this is in one read, and show something nobody else’s site has. The headline does the first job alone: three words in Bricolage at 136px, the last one in signal vermilion. The sculpture does the second. Everything else is quiet on purpose: a mono metadata row, two actions, and a status line saying what I’m building right now.</p>
+      </div>
+      <div>
+        <h3 class="bd-h3">Why it doesn’t feel templated</h3>
+        <p>The handwritten note is real single-stroke pen paths with a seeded wobble, not a script font. It draws itself in after the headline lands. The sculpture is framed like a museum plate (FIG. 001, registration marks). BUG peeks in at the corner and offers ASCII mode, the one joke on the page.</p>
+      </div>
+    </div>
+    <a class="bd-frame bd-frame--tall" href="assets/img/review/home-desktop-1440-full.webp"><img src="assets/img/review/home-desktop-chapters.webp" loading="lazy" alt="Full desktop page: hero, then chapter 01 ZEVQORA with a concept diagram, then chapter 02 selected work: PARALLAX X, GlyphProof-MN with a real certificate, DUREM AI and Dolly." /></a>
+    <p class="mono bd-cap">Below the fold · Ch.01 ZEVQORA (plain-text name until the real logo exists) · Ch.02 four projects with their own real assets · click to open full size</p>
+  </section>
+
+  <!-- 02 mobile -->
+  <section class="sh-sec" id="mobile">
+    <h2 class="sh-h"><span class="mono">02</span>Mobile · 390 <small class="mono">not a squeezed desktop</small></h2>
+    <div class="bd-phones">
+      <figure><img src="assets/img/review/home-mobile-390.webp" loading="lazy" alt="Mobile hero: headline stacked over three lines, note under Repeat, intro and actions." /><figcaption class="mono">Hero · headline first, object second</figcaption></figure>
+      <figure><img src="assets/img/review/home-mobile-scroll-1.webp" loading="lazy" alt="Mobile one screen down: the sculpture, 44px mode controls, status line, start of ZEVQORA chapter." /><figcaption class="mono">One screen down · 44px controls</figcaption></figure>
+      <figure><img src="assets/img/review/home-mobile-drawer.webp" loading="lazy" alt="Mobile drawer: five large links and a BUG sticker." /><figcaption class="mono">Drawer · native dialog</figcaption></figure>
+      <figure><a href="assets/img/review/home-mobile-390-full.webp"><img src="assets/img/review/home-mobile-390-full.webp" class="bd-scroll" loading="lazy" alt="Full mobile page, scrollable preview." /></a><figcaption class="mono">Full page · tap to open</figcaption></figure>
+    </div>
+    <p class="sh-note">On a phone the headline owns the first screen, and the sculpture arrives as you scroll. It renders at lower quality there (7,024 triangles instead of 22,308, DPR capped at 1.5). Diagrams that only read wide get a separately drawn portrait version rather than being shrunk.</p>
+  </section>
+
+  <!-- 03 signal -->
+  <section class="sh-sec" id="signal">
+    <h2 class="sh-h"><span class="mono">03</span>THE SIGNAL <small class="mono">signature object · real-time</small></h2>
+    <div class="bd-signal">
+      <a class="bd-frame" href="signal.html"><img src="assets/img/story/06-idle.webp" loading="lazy" alt="THE SIGNAL: a twisted open ribbon of three interlocking arcs in bone, charcoal and brushed aluminium, with a vermilion inlay and a single machined gap." /><span class="bd-play mono">Open the playable test →</span></a>
+      <div class="bd-spec">
+        <p>One continuous ribbon traced along a (2,3) torus knot, so it reads as three interlocking arcs. The band twists three half-turns, which makes it one-sided: follow the vermilion inlay and you end up on the “other” face. One slanted cut leaves the gap that suggests the N. The two ends are machined aluminium.</p>
+        <dl class="bd-dl mono">
+          <dt>Geometry</dt><dd>procedural in three.js · stadium profile swept on a twisted frame</dd>
+          <dt>Triangles</dt><dd>22,308 high · 7,024 low (budget &lt; 30k)</dd>
+          <dt>Materials</dt><dd>bone clearcoat · charcoal clearcoat · aluminium · vermilion inlay</dd>
+          <dt>Light</dt><dd>generated softbox, fill and rim cards → PMREM · no HDRI download</dd>
+          <dt>Modes</dt><dd>Solid · Wire (its construction lines) · ASCII (luminance → glyph ramp)</dd>
+          <dt>Controls</dt><dd>drag (with inertia) · ← → ↑ ↓ · Space pause · R reset · buttons</dd>
+          <dt>JS</dt><dd>568 KB min / 143 KB gzip · loaded lazily, after first paint</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="modes">
+      <figure><img src="assets/img/story/06-idle.webp" loading="lazy" alt="Solid mode" /><figcaption class="mono">Solid</figcaption></figure>
+      <figure><img src="assets/img/story/07-wire.webp" loading="lazy" alt="Wire mode: rails and section rings of the same sweep" /><figcaption class="mono">Wire · the same sweep’s rails + section rings</figcaption></figure>
+      <figure><img src="assets/img/story/08-ascii.webp" loading="lazy" alt="ASCII mode: the object drawn in monospace glyphs" /><figcaption class="mono">ASCII · real renderer, not a filter or an image</figcaption></figure>
+    </div>
+    <p class="sh-note">The ASCII is computed every frame: the scene renders to a tiny offscreen target (about one pixel per character cell), each pixel’s luminance picks a glyph from <code>&nbsp;.,:-~=+*#%@</code>, and vermilion pixels stay vermilion. Glossy chrome reflects mostly black, so the ASCII pass swaps in matte stand-in materials, which makes the glyph density follow the form instead of the reflections.</p>
+  </section>
+
+  <!-- 04 motion -->
+  <section class="sh-sec" id="motion">
+    <h2 class="sh-h"><span class="mono">04</span>Motion <small class="mono">10 s storyboard · one signature move</small></h2>
+    <div class="bd-film">
+      <video src="assets/media/signal-film.mp4" poster="assets/media/signal-film-poster.webp" controls muted playsinline loop preload="none" width="960" height="540" aria-label="Ten-second film of THE SIGNAL: it arrives from darkness, rests as a solid, becomes ASCII, opens into wire, and returns to solid before fading out."></video>
+      <p class="mono bd-cap">signal-film.mp4 · 10 s · 960×540 · no audio · rendered from the live scene, frame by frame, nothing generated</p>
+    </div>
+    <ol class="bd-story">
+      <li><img src="assets/img/signal-poster.webp" loading="lazy" alt="" /><b class="mono">0.00 s</b><span>First paint is the static poster. If 3D is ready within 0.9 s, the poster crossfades into the arrival. If not, the canvas takes over later on the identical pose.</span></li>
+      <li><img src="assets/img/story/02-arrival.webp" loading="lazy" alt="" /><b class="mono">0.42 s</b><span>The canvas fades in. The three arcs start apart.</span></li>
+      <li><img src="assets/img/story/03-materialize.webp" loading="lazy" alt="" /><b class="mono">0.62 s</b><span>They settle on outExpo, staggered 70 ms apart.</span></li>
+      <li><img src="assets/img/story/04-settle.webp" loading="lazy" alt="" /><b class="mono">0.85 s</b><span>They close up. Nothing bounces or overshoots.</span></li>
+      <li><img src="assets/img/story/05-composed.webp" loading="lazy" alt="" /><b class="mono">1.20 s</b><span>The composed pose is identical to the poster, so a late canvas swaps in with no visible jump.</span></li>
+      <li><img src="assets/img/story/06-idle.webp" loading="lazy" alt="" /><b class="mono">idle</b><span>A slow turn, a 10 s breathe, and pointer tilt capped at 6°.</span></li>
+      <li><img src="assets/img/story/07-wire.webp" loading="lazy" alt="" /><b class="mono">mode</b><span>Wire: a cut sweeps along the ribbon, with a vermilion edge on the cut. 300 ms.</span></li>
+      <li><img src="assets/img/story/08-ascii.webp" loading="lazy" alt="" /><b class="mono">mode</b><span>ASCII: the same geometry, re-rendered as glyphs.</span></li>
+      <li><img src="assets/img/story/09-scroll-30.webp" loading="lazy" alt="" /><b class="mono">scroll 30%</b><span>The camera pulls back and the ribbon starts opening into lines…</span></li>
+      <li><img src="assets/img/story/10-scroll-70.webp" loading="lazy" alt="" /><b class="mono">scroll 70%</b><span>…until it is construction lines and Chapter 01 takes over. This is the one signature transition.</span></li>
+    </ol>
+    <table class="bd-table">
+      <caption class="mono">Timing system</caption>
+      <thead><tr><th>Moment</th><th>Timing</th><th>Easing</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Canvas fade-in</td><td class="mono">0.12 → 0.50 s</td><td class="mono">smoothstep</td><td>Only if WebGL is ready almost immediately. Otherwise it starts on the composed pose.</td></tr>
+        <tr><td>Arcs settle</td><td class="mono">0.35 → 1.10 s</td><td class="mono">outExpo · 70 ms stagger</td><td>Small offsets, not an explosion</td></tr>
+        <tr><td>Idle turn / breathe</td><td class="mono">36 s / 10 s</td><td class="mono">linear / sine</td><td>The turn is slower than the handoff’s 8–12 s. See question 7.</td></tr>
+        <tr><td>Pointer tilt</td><td class="mono">≤ 6°</td><td class="mono">exp. damping</td><td>Fine pointers only</td></tr>
+        <tr><td>Mode change</td><td class="mono">300 ms</td><td class="mono">inOutCubic</td><td>Handoff: 220–350 ms</td></tr>
+        <tr><td>Scroll transition</td><td class="mono">0 → 85% of hero</td><td class="mono">inOutCubic</td><td>Native scroll, no scroll-jacking</td></tr>
+        <tr><td>Hand notes</td><td class="mono">1.1 s + 0.45 s arrow</td><td class="mono">inOut</td><td>Drawn once, on reveal</td></tr>
+        <tr><td>Reveals / UI</td><td class="mono">420 ms / 200 ms</td><td class="mono">outExpo-like</td><td>8–12 px travel, text readable throughout</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 05 fallback -->
+  <section class="sh-sec" id="fallback">
+    <h2 class="sh-h"><span class="mono">05</span>Static fallback &amp; reduced motion</h2>
+    <div class="st-grid">
+      <figure><img src="assets/img/review/home-desktop-nogl.webp" loading="lazy" alt="Homepage without WebGL: identical layout using the poster, controls replaced with a 'still frame' note." /><figcaption class="mono">No WebGL / context lost · poster stays, controls hide, layout identical</figcaption></figure>
+      <figure><img src="assets/img/review/home-desktop-nojs.webp" loading="lazy" alt="Homepage with JavaScript disabled: full content, poster image, notes visible." /><figcaption class="mono">JavaScript off · all content, all links, poster</figcaption></figure>
+    </div>
+    <div class="bd-cols">
+      <div>
+        <h3 class="bd-h3">How it degrades</h3>
+        <p>The poster is a real <code>&lt;img&gt;</code> rendered from this same scene, and it is what paints first. The canvas only boots when the figure is near the viewport, the browser is idle, and WebGL2 exists. If any step fails (no WebGL, a shader error, a lost context) the poster simply stays. Rendering pauses when the figure is offscreen or the tab is hidden.</p>
+      </div>
+      <div>
+        <h3 class="bd-h3">With reduced motion on</h3>
+        <p>No arrival, no idle turn, no tilt, no scroll pull-back. Mode changes are instant, notes appear already drawn, and reveals appear in place. Drag, keys and the mode buttons still work, because those are the user’s own motion. You can preview it here with <a class="link" href="home.html?rm=1">?rm=1</a>, or see a deterministic still frame with <a class="link" href="home.html?nogl=1">?nogl=1</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 identity -->
+  <section class="sh-sec" id="identity">
+    <h2 class="sh-h"><span class="mono">06</span>Identity &amp; states</h2>
+    <div class="bd-sheets">
+      <a href="brand.html" class="bd-sheet"><img src="assets/brand/bug-sticker-found.svg" alt="" width="120" height="120" /><span><b>Identity system</b><span class="mono">marks · palette + measured contrast · type proof · grid · glass · BUG × 8 · SIGNAL modes</span></span></a>
+      <a href="states.html" class="bd-sheet"><img src="assets/brand/bug-sticker-typing.svg" alt="" width="120" height="120" /><span><b>Navigation &amp; component states</b><span class="mono">nav top / scrolled / active / focus · drawer · buttons · links · form errors · fallbacks</span></span></a>
+    </div>
+    <div class="bd-cols bd-cols--3">
+      <div><h3 class="bd-h3">Colour</h3><p>The page is about 70% near-black (#0B0B0D), 20% bone and 10% vermilion. Vermilion appears once per screen at most. The optics blue is kept for research figures. Every text colour clears WCAG AA on the canvas: body 9.7:1, the muted mono labels 6.1:1.</p></div>
+      <div><h3 class="bd-h3">Type</h3><p>Three families. Bricolage Grotesque for display: its optical size tightens at 136px and the joins look drawn. Space Grotesk was tested and rejected (the comparison is on the sheet). Geist for body, IBM Plex Mono for labels. Mongolian glyphs use Noto Sans Mongolian, only where content needs it.</p></div>
+      <div><h3 class="bd-h3">BUG</h3><p>Drawn from one source file in four poses plus a die-cut dark sticker, with seeded ink wobble so it reads hand-made but stays stable. It’s an accent that appears in the hero peek, the drawer, the sign-off and the 404. It’s never the hero object and never a chatbot.</p></div>
+    </div>
+  </section>
+
+  <!-- 07 honesty -->
+  <section class="sh-sec" id="evidence">
+    <h2 class="sh-h"><span class="mono">07</span>What’s real, what isn’t yet</h2>
+    <div class="bd-cols">
+      <div>
+        <h3 class="bd-h3">On the page, with a source</h3>
+        <ul class="bd-list">
+          <li>PARALLAX X screenshots and wordmark come from the repo, and the page keeps its <em>failed</em> validation.</li>
+          <li>The GlyphProof-MN certificate card renders the repo’s actual counterexample: <span class="mn-inline" lang="mn-Mong">ᠠ</span> U+1820 vs <span class="mn-inline" lang="mn-Mong">ᠡ</span> U+1821, sha256 included.</li>
+          <li>The figure “5,600 shaping runs” is checked against the README’s own table (1,400 × 4).</li>
+          <li>The DUREM AI mascot is from its repo. The Dolly readiness schematic is drawn from its README and labelled as a schematic.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="bd-h3">Held back until there’s proof</h3>
+        <ul class="bd-list">
+          <li>Every award and ranking, including AdventureX 5th, the CTF ranks and the legacy HZ / AI #34 / AITU claims.</li>
+          <li>“Youngest founder” and “30+ builds”.</li>
+          <li>Your age, city, phone and school are all on the current live site, and none appear here.</li>
+          <li>Certificates. The Proof chapter starts as an honest empty state.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="sh-note">Details: <code>design/docs/audit.md</code>, <code>evidence-inventory.md</code> and <code>asset-manifest.md</code> (every asset with its repo, commit and licence).</p>
+  </section>
+
+  <!-- 08 questions -->
+  <section class="sh-sec" id="questions">
+    <h2 class="sh-h"><span class="mono">08</span>Questions only you can answer</h2>
+    <ol class="bd-q">
+      <li><p><b>ZEVQORA:</b> your exact title, and the official logo if one exists. Until then it stays plain text.</p></li>
+      <li><p><b>PARALLAX X and Dolly:</b> which parts you personally built, and whether the teams are happy to be featured.</p></li>
+      <li><p><b>Awards:</b> links or scans for anything you want in Proof (AdventureX, Haruul Zangi, others).</p></li>
+      <li><p><b>Contact:</b> which email should be public? The current site shows a personal address and phone number.</p></li>
+      <li><p><b>Photos:</b> do you want any real photos of you or your events? I haven’t used or generated any.</p></li>
+      <li><p><b>Type:</b> are you happy with Bricolage Grotesque for display, or would you rather go plainer?</p></li>
+      <li><p><b>Idle speed:</b> the handoff says an 8–12 s turn. I slowed it to 36 s per revolution because faster looked like a screensaver and lost the composed pose. Keep 36 s, or go back to the spec?</p></li>
+    </ol>
+  </section>
+
+  <!-- 09 limits -->
+  <section class="sh-sec" id="limits">
+    <h2 class="sh-h"><span class="mono">09</span>Limits, honestly</h2>
+    <ul class="bd-list bd-list--wide">
+      <li><b>No Blender.</b> It isn’t available in this environment, so the sculpture is built procedurally in three.js, which the handoff allows. There is no .blend or GLB file. The geometry is code (<code>src/signal/geometry.ts</code>), so it is fully reproducible.</li>
+      <li><b>Every render and frame rate here came from SwiftShader, a CPU renderer.</b> It managed about 21 fps at high quality and 28–30 fps at low, which is a floor, not a measurement. Real phones and GPUs are still untested.</li>
+      <li><b>Only tested in Chromium.</b> Safari and Firefox are not checked yet. iOS Safari is the risk to check first (WebGL2 context limits, <code>backdrop-filter</code>).</li>
+      <li><b>The bundle is larger than it should be:</b> 568 KB minified, because three.js isn’t tree-shaken through the design build. The Next.js port will import only what the scene uses.</li>
+      <li><b>Not designed yet:</b> Proof, Story, Lab, Contact and the project detail pages. They wait for this direction to be approved.</li>
+    </ul>
+  </section>
+
+  <section class="sh-sec bd-end">
+    <img src="assets/brand/bug-sticker-asleep.svg" alt="BUG, asleep" width="140" height="140" />
+    <p class="bd-endline">Approve, redirect, or tear it up. I’d rather hear “wrong” now than after the build.</p>
+  </section>
+</main>
+</body>
+</html>

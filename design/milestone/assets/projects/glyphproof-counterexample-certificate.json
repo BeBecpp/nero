@@ -1,0 +1,72 @@
+{
+  "schema": "glyphproof-certificate-v1",
+  "model": "gp-core-0.1",
+  "sequence_a": "ᠠ",
+  "sequence_b": "ᠡ",
+  "codepoints_a": "U+1820",
+  "codepoints_b": "U+1821",
+  "equivalent": false,
+  "contexts": [
+    {
+      "context": "L0R0",
+      "left_join": false,
+      "right_join": false,
+      "trace_a": [
+        "U+1820:isol:DEFAULT"
+      ],
+      "trace_b": [
+        "U+1821:isol:DEFAULT"
+      ],
+      "equal": false
+    },
+    {
+      "context": "L1R0",
+      "left_join": true,
+      "right_join": false,
+      "trace_a": [
+        "U+1820:fin:DEFAULT"
+      ],
+      "trace_b": [
+        "U+1821:fin:DEFAULT"
+      ],
+      "equal": false
+    },
+    {
+      "context": "L0R1",
+      "left_join": false,
+      "right_join": true,
+      "trace_a": [
+        "U+1820:init:DEFAULT"
+      ],
+      "trace_b": [
+        "U+1821:init:DEFAULT"
+      ],
+      "equal": false
+    },
+    {
+      "context": "L1R1",
+      "left_join": true,
+      "right_join": true,
+      "trace_a": [
+        "U+1820:med:DEFAULT"
+      ],
+      "trace_b": [
+        "U+1821:med:DEFAULT"
+      ],
+      "equal": false
+    }
+  ],
+  "counterexample": {
+    "context": "L0R0",
+    "left_join": false,
+    "right_join": false,
+    "trace_a": [
+      "U+1820:isol:DEFAULT"
+    ],
+    "trace_b": [
+      "U+1821:isol:DEFAULT"
+    ],
+    "equal": false
+  },
+  "sha256": "dcde942782b051e141132a3f117eed1b084e56044743c1ac335201ed69049651"
+}

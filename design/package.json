@@ -1,0 +1,22 @@
+{
+  "name": "nero-design-milestone",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Design milestone workspace for NERO / AFTER HOURS — not part of the Next.js app build.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "render": "node scripts/render.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/space-grotesk": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/noto-sans-mongolian": "^5.3.0",
+    "@types/three": "^0.187.0",
+    "esbuild": "^0.28.2",
+    "geist": "^1.9.2",
+    "hersheytext": "^2.0.0",
+    "three": "^0.187.0"
+  }
+}
