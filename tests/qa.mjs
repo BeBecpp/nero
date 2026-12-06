@@ -185,6 +185,74 @@ for (const route of ROUTES) {
   check('contact: 429 shows rate-limit message', /slow down/.test(await page.locator('.cform__status').innerText()));
   await c.close();
 }
+// ------------------------------------------------------------ identity + social
+{
+  const EMAIL = 'bayarbayasgalanbb@gmail.com';
+  const PRIMARY = ['https://github.com/BeBecpp', 'https://www.linkedin.com/in/bayarbayasgalan-enkhtulga/', 'https://www.instagram.com/nero_the_dev/', 'https://x.com/nero_4040'];
+  const FB = 'https://www.facebook.com/BeBetheDev/';
+  const c = await ctx({ viewport: { width: 1440, height: 900 }, permissions: ['clipboard-read', 'clipboard-write'] });
+  const page = await c.newPage();
+  await page.goto(BASE + '/contact', { waitUntil: 'load' });
+  const tiles = await page.locator('.elsewhere__grid .stile').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+  check('social: four primary channels, in order', JSON.stringify(tiles) === JSON.stringify(PRIMARY), tiles.join(' '));
+  check('social: Facebook present as secondary', (await page.locator(`.elsewhere__sec[href="${FB}"]`).count()) === 1);
+  check('social: external links open safely', await page.locator('.elsewhere a[target="_blank"]').evaluateAll((as) => as.every((a) => /noopener/.test(a.rel))));
+  check('social: LinkedIn shows its URL handle', (await page.locator('.stile').nth(1).innerText()).includes('/bayarbayasgalan-enkhtulga'));
+  check('social: ZEVQORA channels listed', (await page.locator('.zrow .zchip').count()) === 6);
+  check('contact: email shown with mailto', (await page.locator(`.mailcard a[href="mailto:${EMAIL}"]`).count()) === 1 && (await page.locator('.mailcard__addr').innerText()) === EMAIL);
+  await page.getByRole('button', { name: 'Copy email' }).click();
+  await page.waitForTimeout(300);
+  check('contact: copy puts the address on the clipboard', (await page.evaluate(() => navigator.clipboard.readText())) === EMAIL);
+  check('contact: copy announces itself and wakes BUG', (await page.locator('.mailcard[data-state="copied"]').count()) === 1 && /copied/i.test(await page.locator('.mailcard [role="status"]').innerText()));
+  check('contact: opportunities listed', /internships/i.test(await page.locator('.contact__open').innerText()) && /research/i.test(await page.locator('.contact__open').innerText()) && /startups/i.test(await page.locator('.contact__open').innerText()));
+  const text = await page.locator('body').innerText();
+  check('contact: no phone number published', !/\+?976[\s-]?\d{4}|\b\d{4}[\s-]\d{4}\b/.test(text));
+  check('footer: every channel + email', (await page.locator('.foot__social a').count()) === 5 && (await page.locator(`.foot a[href="mailto:${EMAIL}"]`).count()) === 1);
+  // structured data
+  const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
+  const person = ld['@graph'].find((n) => n['@type'] === 'Person');
+  const org = ld['@graph'].find((n) => n['@type'] === 'Organization');
+  check('jsonld: Person with name, aliases and role', person?.name === 'Bayarbayasgalan Enkhtulga' && person.alternateName.includes('Nero_404') && person.jobTitle === 'Co-founder & CEO');
+  check('jsonld: Person sameAs lists all five profiles', [...PRIMARY, FB].every((u) => person.sameAs.includes(u)));
+  check('jsonld: country only — no street, phone or birth date', !person.telephone && !person.birthDate && Object.keys(person.address).sort().join() === '@type,addressCountry');
+  check('jsonld: ZEVQORA organization linked', org?.name === 'ZEVQORA' && person.worksFor['@id'] === org['@id'] && org.sameAs.includes('https://www.youtube.com/@ZEVQORA'));
+  check('contact: own share card', /og-contact\.jpg$/.test(await page.locator('meta[property="og:image"]').getAttribute('content')));
+  // reduced motion: BUG still appears on copy, without the hop
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  await page.getByRole('button', { name: 'Copy email' }).click();
+  await page.waitForTimeout(100);
+  check('contact: reduced motion copy has no animation', await page.locator('.mailcard__bug').evaluate((e) => getComputedStyle(e).animationName === 'none' && getComputedStyle(e).opacity === '1'));
+  await c.close();
+}
+{
+  const c = await ctx({ viewport: { width: 390, height: 844 } });
+  const page = await c.newPage();
+  await page.goto(BASE + '/', { waitUntil: 'load' });
+  await page.getByRole('button', { name: 'Menu' }).click();
+  check('nav drawer: four social links', (await page.locator('dialog.drawer[open] .drawer__social a').count()) === 4);
+  await page.keyboard.press('Escape');
+  check('home: find me on the internet section', (await page.locator('.helse .stile').count()) === 4);
+  await c.close();
+}
+{
+  const c = await ctx({ viewport: { width: 1440, height: 900 } });
+  const page = await c.newPage();
+  await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+  // the key listener attaches on hydration; retry until the terminal is open
+  for (let i = 0; i < 20 && !(await page.locator('dialog.term[open]').count()); i++) {
+    await page.keyboard.press('`');
+    await page.waitForTimeout(150);
+  }
+  await page.locator('#term-in').fill('social');
+  await page.keyboard.press('Enter');
+  const out = await page.locator('.term__out').innerText();
+  check('terminal: `social` lists channels', /nero_4040/.test(out) && /bayarbayasgalanbb@gmail\.com/.test(out));
+  await page.locator('#term-in').fill('whoami');
+  await page.keyboard.press('Enter');
+  check('terminal: whoami names aliases and role', /Nero_404/.test(await page.locator('.term__out').innerText()) && /co-founder & ceo/i.test(await page.locator('.term__out').innerText()));
+  await c.close();
+}
 {
   const c = await ctx({ viewport: { width: 1440, height: 900 } });
   const page = await c.newPage();

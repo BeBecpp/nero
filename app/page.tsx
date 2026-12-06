@@ -12,6 +12,7 @@ import { chapters } from '@/content/story';
 import { diagram } from '@/lib/svg';
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/meta';
+import { Elsewhere } from '@/components/social/Elsewhere';
 
 export const metadata: Metadata = pageMeta({ path: '/' });
 
@@ -91,7 +92,7 @@ export default function Home() {
             <p className="chapter__aside mono" style={{ margin: 0 }}>
               Status: in development
               <br />
-              Role: co-founder (title tbc)
+              Role: co-founder &amp; CEO
             </p>
           </div>
           <article className="zev reveal" aria-labelledby="ch1">
@@ -347,6 +348,18 @@ export default function Home() {
               ))}
             </ol>
             <Bug pose="found" width={96} className="hlab__bug" />
+          </div>
+        </div>
+      </section>
+
+      <section className="chapter helse" aria-labelledby="elsewhere">
+        <div className="wrap">
+          <div className="chapter__head reveal">
+            <p className="chapter__no mono" style={{ margin: 0 }}><b>Ch. 06</b> Elsewhere</p>
+            <p className="chapter__aside mono" style={{ margin: 0 }}>One person · five platforms · one inbox</p>
+          </div>
+          <div className="reveal">
+            <Elsewhere />
           </div>
         </div>
       </section>

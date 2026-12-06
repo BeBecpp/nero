@@ -3,11 +3,13 @@ import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
 import '@/styles/tokens.css';
 import '@/styles/site.css';
+import '@/styles/social.css';
 import { Footer } from '@/components/site/Footer';
 import { Nav } from '@/components/site/Nav';
 import { RevealObserver } from '@/components/site/RevealObserver';
 import { Terminal } from '@/components/site/Terminal';
 import { site } from '@/content/site';
+import { siteGraph } from '@/lib/jsonld';
 import { OG_IMAGE } from '@/lib/meta';
 
 const display = localFont({ src: './fonts/bricolage-grotesque-latin-standard.woff2', variable: '--f-display', weight: '200 800', display: 'swap', preload: true });
@@ -28,7 +30,8 @@ export const metadata: Metadata = {
   title: { default: site.title, template: '%s — Nero' },
   description: site.description,
   openGraph: { title: site.title, description: site.description, type: 'website', url: site.url, siteName: 'Nero', images: [OG_IMAGE] },
-  twitter: { card: 'summary_large_image', title: site.title, description: site.description, images: [OG_IMAGE.url] },
+  twitter: { card: 'summary_large_image', title: site.title, description: site.description, images: [OG_IMAGE.url], creator: site.x },
+  authors: [{ name: site.fullName, url: site.url }],
   icons: { icon: '/brand/nero-mark.svg' },
 };
 
@@ -39,6 +42,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable} ${mongolian.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteGraph()).replace(/</g, '\\u003c') }} />
       </head>
       <body>
         <a className="skip" href="#main">

@@ -1,10 +1,10 @@
 import Link from 'next/link';
 import { HandNote } from '@/components/HandNote';
 import { LocalTime } from '@/components/site/LocalTime';
-import { channels, contactNav, primaryNav, secondaryNav } from '@/content/site';
+import { SocialIcon } from '@/components/social/SocialIcon';
+import { channels, contactNav, identity, primaryNav, secondaryNav } from '@/content/site';
 
 export function Footer() {
-  const pub = channels.filter((c) => c.status === 'verified');
   return (
     <footer className="foot">
       <div className="wrap foot__grid">
@@ -13,7 +13,13 @@ export function Footer() {
             Let&apos;s build something <span>weird.</span>
           </p>
           <p>
-            Projects, research, security, or an idea that doesn&apos;t fit a category yet. <Link className="link" href="/contact">Say hi →</Link>
+            Collaborations, internships, research, startups — or an idea that doesn&apos;t fit a category yet. <Link className="link" href="/contact">Say hi →</Link>
+          </p>
+          <p className="foot__mailline">
+            <span className="mono">or write to</span>{' '}
+            <a className="foot__mail" href={`mailto:${identity.email}`}>
+              {identity.email}
+            </a>
           </p>
         </div>
         <div className="foot__cols">
@@ -29,14 +35,17 @@ export function Footer() {
           </div>
           <div>
             <h2 className="mono">Elsewhere</h2>
-            <ul>
-              {pub.map((c) => (
+            <ul className="foot__social" aria-label="Social profiles">
+              {channels.map((c) => (
                 <li key={c.id}>
-                  <a href={c.href} target="_blank" rel="noreferrer" className="ext">
-                    {c.label}
+                  <a href={c.href} target="_blank" rel="me noopener noreferrer" title={`${c.label} · ${c.handle}`}>
+                    <SocialIcon icon={c.icon} />
+                    <span className="sr-only">{`${c.label} (opens in a new tab)`}</span>
                   </a>
                 </li>
               ))}
+            </ul>
+            <ul>
               <li>
                 <a href="https://github.com/BeBecpp/nero" target="_blank" rel="noreferrer" className="ext">
                   This site&apos;s source

@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUR, NeroMark } from '@/components/icons';
-import { contactNav, primaryNav, secondaryNav } from '@/content/site';
+import { SocialIcon } from '@/components/social/SocialIcon';
+import { contactNav, primaryChannels, primaryNav, secondaryNav } from '@/content/site';
 
 const isActive = (path: string, href: string) => path === href || path.startsWith(href + '/');
 
@@ -88,6 +89,16 @@ export function Nav() {
             </Link>
           ))}
         </div>
+        <ul className="drawer__social" aria-label="Find me on">
+          {primaryChannels.map((c) => (
+            <li key={c.id}>
+              <a href={c.href} target="_blank" rel="me noopener noreferrer" title={c.label}>
+                <SocialIcon icon={c.icon} />
+                <span className="sr-only">{`${c.label} (opens in a new tab)`}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
         <div className="drawer__foot">
           <span className="mono">
             psst — press <kbd>`</kbd>

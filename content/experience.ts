@@ -24,8 +24,8 @@ export const roles: Role[] = [
   {
     id: 'zevqora',
     org: 'ZEVQORA',
-    role: 'Co-founder',
-    roleStatus: 'confirm',
+    role: 'Co-founder & CEO',
+    roleStatus: 'owner',
     when: '2026 — now',
     whenStatus: 'confirm',
     kind: 'founder',
