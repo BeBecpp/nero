@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { channels, identity, zevqora } from '@/content/site';
 
 type Line = { kind: 'in' | 'out' | 'ok' | 'err'; text: string };
 
@@ -16,6 +17,10 @@ const HELP = `commands
   ls                 list rooms
   cd <room>          go there (work, story, proof, lab, experience, security, contact)
   whoami             the short version
+  social             where to find me
+  go <channel>       open one (github, linkedin, instagram, x, facebook)
+  email              copy my email
+  zevqora            the company
   signal <mode>      solid | wire | ascii  (on pages with the sculpture)
   bug                say hi to BUG
   motto              the rule
@@ -104,7 +109,31 @@ export function Terminal() {
         break;
       }
       case 'whoami':
-        say('nero — student technical founder & independent builder from mongolia.\nai systems · defensive security · research · robotics.\ncurrently co-founding ZEVQORA: making AI lighter.');
+        say(`${identity.fullName} — "${identity.name}", aka ${identity.aliases.join(' / ')}. ${identity.location}.\n${identity.focus.join(' · ').toLowerCase()}.\n${identity.role.toLowerCase()} of ${zevqora.name}: ${zevqora.tagline.toLowerCase()}`);
+        break;
+      case 'social':
+      case 'links':
+        say(channels.map((ch) => `${ch.id.padEnd(10)} ${ch.handle.padEnd(28)} ${ch.href}`).join('\n') + `\n${'email'.padEnd(10)} ${identity.email}\n\ntry \`go github\` or \`email\`.`);
+        break;
+      case 'go': {
+        const ch = channels.find((x) => x.id === (args[0] || '').toLowerCase().replace(/^twitter$/, 'x'));
+        if (!ch) say(`usage: go ${channels.map((x) => x.id).join('|')}`, 'err');
+        else {
+          window.open(ch.href, '_blank', 'noopener,noreferrer');
+          say(`↗ ${ch.label} · ${ch.handle}`, 'ok');
+        }
+        break;
+      }
+      case 'email':
+      case 'mail':
+        navigator.clipboard?.writeText(identity.email).then(
+          () => setLines((l) => [...l, { kind: 'ok', text: 'copied. BUG approves.' }]),
+          () => setLines((l) => [...l, { kind: 'err', text: 'clipboard said no — copy it by hand.' }]),
+        );
+        say(identity.email);
+        break;
+      case 'zevqora':
+        say(`${zevqora.name} — ${zevqora.tagline}\n${identity.role.toLowerCase()}.\n${zevqora.channels.map((ch) => `${ch.label.toLowerCase().padEnd(10)} ${ch.href}`).join('\n')}`);
         break;
       case 'motto':
         say('Build. Break. Repeat.', 'ok');

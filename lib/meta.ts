@@ -19,6 +19,6 @@ export function pageMeta({ title, description, path, image }: { title?: string; 
     description: d,
     alternates: { canonical: path },
     openGraph: { title: t, description: d, url: path, siteName: 'Nero', type: 'website', images },
-    twitter: { card: 'summary_large_image', title: t, description: d, images: images.map((i) => i.url) },
+    twitter: { card: 'summary_large_image', title: t, description: d, images: images.map((i) => i.url), creator: site.x },
   };
 }
