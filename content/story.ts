@@ -54,7 +54,7 @@ export const chapters: Chapter[] = [
       'Over time I became more interested in what makes a system reliable: what happens when a device disappears, a model gives the wrong answer, or an assumption doesn’t hold?',
     ],
     bridge: 'Security competitions turned that question into a habit. For practice, I built a small attack–defense arena so my team could break things without breaking anyone else’s.',
-    pull: 'what happens when an assumption doesn’t hold?',
+    pull: 'what happens when … an assumption doesn’t hold?',
     note: 'authorized targets only.',
     proof: [
       { label: 'Security', href: '/security' },
